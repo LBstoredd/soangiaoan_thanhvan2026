@@ -73,6 +73,205 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
+# BỘ ĐỊNH TUYẾN SƯ PHẠM CHUẨN BỘ GD&ĐT THEO TỪNG THỂ LOẠI
+# ==========================================
+def get_pedagogical_blueprint(activity_type: str, domain: str, sub_category: str, route_type: str, art_type: str, age_group: str) -> dict:
+    """Trả về khung mục tiêu, chuẩn bị và quy trình sư phạm chuẩn xác theo đúng thể loại tiết dạy."""
+    act_low = activity_type.lower()
+    dom_low = domain.lower()
+    sub_low = sub_category.lower()
+    route_low = route_type.lower()
+
+    if "ngoài trời" in act_low:
+        return {
+            "genre_label": "Hoạt động ngoài trời",
+            "objective_rules": f"Mục tiêu phải đúng đặc trưng Hoạt động ngoài trời cho trẻ {age_group}: (1) Kiến thức: Trẻ nhận biết đặc điểm đối tượng quan sát ngoài thiên nhiên, nắm được luật chơi/cách chơi trò chơi vận động; (2) Kỹ năng: Rèn kỹ năng quan sát, nhanh nhẹn, khéo léo khi vận động; (3) Thái độ: Yêu thiên nhiên, biết giữ gìn vệ sinh môi trường, đoàn kết chơi cùng bạn.",
+            "prep_rules": "Địa điểm sân trường sạch sẽ, an toàn; đối tượng quan sát thực tế; dụng cụ trò chơi vận động (bóng, vòng, phấn vẽ, lá cây, đồ chơi ngoài trời).",
+            "steps_guide": """
+            BẮT BUỘC chia đúng 4 giai đoạn chuẩn của Hoạt động ngoài trời:
+            - Giai đoạn 1 (3-5 phút): Ổn định tổ chức, kiểm tra sức khỏe/trang phục trẻ, dạo chơi và trò chuyện dẫn dắt vào nội dung quan sát.
+            - Giai đoạn 2 (8-10 phút): Hoạt động 1 - Quan sát có mục đích (Cô đặt câu hỏi gợi mở để trẻ dùng các giác quan khám phá đối tượng thiên nhiên/sự vật ngoài sân trường).
+            - Giai đoạn 3 (8-10 phút): Hoạt động 2 - Trò chơi vận động & Trò chơi dân gian (Nêu rõ tên trò chơi, luật chơi, cách chơi và tổ chức cho trẻ chơi 2-3 lượt).
+            - Giai đoạn 4 (5-7 phút): Hoạt động 3 - Chơi tự do với đồ chơi ngoài trời (Cô bao quát, đảm bảo an toàn) & Thu dọn đồ dùng, rửa tay, nhận xét kết thúc.
+            """
+        }
+
+    if "góc" in act_low or "vui chơi" in act_low:
+        return {
+            "genre_label": "Hoạt động chơi ở các góc",
+            "objective_rules": f"Mục tiêu phải đúng đặc trưng Hoạt động chơi ở các góc cho trẻ {age_group}: Trẻ biết nhận vai chơi, phản ánh được công việc/hành động của vai chơi, biết liên kết giữa các góc chơi (Phân vai, Xây dựng, Học tập, Nghệ thuật, Thiên nhiên), biết thỏa thuận và cất đồ chơi gọn gàng.",
+            "prep_rules": "Đồ dùng, đồ chơi bố trí hợp lý tại 4-5 góc chơi (Góc Phân vai, Góc Xây dựng, Góc Học tập/Sách, Góc Nghệ thuật/Tạo hình, Góc Thiên nhiên/STEAM).",
+            "steps_guide": """
+            BẮT BUỘC chia đúng 4 giai đoạn chuẩn của Hoạt động góc:
+            - Giai đoạn 1 (4-5 phút): Thỏa thuận trước khi chơi (Trò chuyện giới thiệu các góc chơi mới, cho trẻ tự chọn góc chơi, bầu nhóm trưởng, thỏa thuận nội quy góc chơi).
+            - Giai đoạn 2 (12-15 phút): Quá trình chơi - Cô bao quát và nhập vai hướng dẫn (Mô tả rõ hành động của cô tại từng góc: Góc Phân vai, Góc Xây dựng, Góc Học tập, Góc Nghệ thuật; gợi mở liên kết giữa các góc).
+            - Giai đoạn 3 (6-8 phút): Mở rộng tình huống chơi & Xử lý tình huống sư phạm (Cô tạo tình huống giao lưu giữa các góc, rèn kỹ năng giao tiếp lịch sự, chia sẻ đồ chơi).
+            - Giai đoạn 4 (3-4 phút): Nhận xét sau khi chơi & Thu dọn đồ dùng (Cô đi từng góc nhận xét động viên, hướng dẫn trẻ cất đồ dùng đúng nơi quy định).
+            """
+        }
+
+    if "thể chất" in dom_low:
+        return {
+            "genre_label": f"Phát triển Thể chất - {route_type}",
+            "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Giáo dục Thể chất lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhớ tên vận động '{route_type}', biết tư thế chuẩn bị và cách thực hiện đúng kỹ thuật động tác; (2) Kỹ năng: Thực hiện thành thạo vận động '{route_type}', rèn tố chất nhanh nhẹn, khéo léo, thăng bằng/sức mạnh; (3) Thái độ: Kỷ luật, tự tin, hào hứng tập luyện, biết chờ đến lượt.",
+            "prep_rules": "Sân tập bằng phẳng, sạch sẽ; vạch chuẩn, dụng cụ thể dục chuyên dụng (vòng, gậy, túi cát, ghế thể dục, bóng...); nhạc khởi động, nhạc tập BTPTC, nhạc hồi tĩnh.",
+            "steps_guide": """
+            BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Thể chất Mầm non:
+            - Giai đoạn 1 (3-4 phút): 1. Khởi động: Cho trẻ đi vòng tròn kết hợp các kiểu đi (đi thường, đi bằng mũi bàn chân, đi bằng gót chân, chạy chậm, chạy nhanh) theo nhạc rồi chuyển đội hình hàng ngang tập BTPTC.
+            - Giai đoạn 2 (4-5 phút): 2. Trọng động - Bài tập phát triển chung (BTPTC): Tập các động tác Tay, Bụng, Chân, Bật (nhấn mạnh động tác bổ trợ trực tiếp cho vận động cơ bản).
+            - Giai đoạn 3 (12-14 phút): 3. Trọng động - Vận động cơ bản (VĐCB):
+              + Bước 1: Cô giới thiệu tên vận động, làm mẫu lần 1 (toàn phần không giải thích), làm mẫu lần 2 (kết hợp phân tích kỹ thuật từng tư thế chuẩn bị - thực hiện - kết thúc).
+              + Bước 2: Mời 1-2 trẻ khá lên thực hiện thử để cả lớp quan sát.
+              + Bước 3: Lần lượt cho trẻ thực hiện (lần 1: từng cá nhân/2 trẻ; lần 2: nâng cao độ khó hoặc thi đua theo tổ). Cô quan sát sửa sai kỹ thuật.
+            - Giai đoạn 4 (4-5 phút): 4. Trọng động - Trò chơi vận động: Tổ chức 1 trò chơi vận động phù hợp (nêu rõ Luật chơi, Cách chơi, tổ chức chơi 2-3 lượt).
+            - Giai đoạn 5 (2-3 phút): 5. Hồi tĩnh: Cho trẻ đi nhẹ nhàng vòng tròn, hít thở sâu, thả lỏng tay chân trên nền nhạc êm dịu.
+            """
+        }
+
+    if "nhận thức" in dom_low and ("toán" in sub_low or "toán" in route_low):
+        return {
+            "genre_label": "Làm quen với Toán (LQVT)",
+            "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Toán Mầm non lứa tuổi {age_group}: (1) Kiến thức: Trẻ nắm chính xác biểu tượng toán học trong đề tài (đếm, nhận biết số lượng/chữ số, so sánh kích thước, hình dạng, định hướng không gian...); (2) Kỹ năng: Biết xếp tương ứng 1-1, đếm từ trái sang phải, thao tác trên đồ dùng trực quan chính xác; (3) Thái độ: Tập trung, cẩn thận, hứng thú với các con số/hình khối.",
+            "prep_rules": "Đồ dùng trực quan của cô kích thước lớn (thẻ số, nhóm đối tượng); mỗi trẻ có 1 rổ đồ dùng giống nhau đủ số lượng theo yêu cầu tiết Toán, bảng con/thẻ số.",
+            "steps_guide": """
+            BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Làm quen với Toán:
+            - Giai đoạn 1 (3-4 phút): 1. Ổn định & Gây hứng thú: Hát/trò chuyện dẫn dắt vào tiết Toán.
+            - Giai đoạn 2 (4-5 phút): 2. Ôn luyện kiến thức cũ: Tổ chức trò chơi nhỏ ôn đếm / nhận biết nhóm số lượng hoặc kỹ năng nền tảng liên quan trực tiếp đến bài mới.
+            - Giai đoạn 3 (12-14 phút): 3. Dạy kiến thức mới (Trọng tâm):
+              + Cô hướng dẫn trẻ thao tác trên rổ đồ dùng cá nhân (xếp từ trái sang phải, xếp tương ứng 1-1, đếm kiểm tra, so sánh, thêm/bớt hoặc nhận biết biểu tượng mới).
+              + Cô đặt câu hỏi kiểm tra kết quả đếm/so sánh của cả lớp, tổ, cá nhân.
+            - Giai đoạn 4 (6-7 phút): 4. Luyện tập - Củng cố: Tổ chức 2 trò chơi toán học (Trò chơi 1: Luyện kỹ năng cá nhân/nhóm; Trò chơi 2: Trò chơi vận động thi đua gắn số/tìm nhóm).
+            - Giai đoạn 5 (2 phút): 5. Kết thúc: Nhận xét tuyên dương và cất đồ dùng gọn gàng.
+            """
+        }
+
+    if "ngôn ngữ" in dom_low and ("thơ" in sub_low or "truyện" in sub_low or "văn học" in route_low):
+        is_poem = "thơ" in sub_low
+        if is_poem:
+            return {
+                "genre_label": "Làm quen Văn học - Dạy Thơ",
+                "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Dạy Thơ lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhớ tên bài thơ, tên tác giả và hiểu nội dung, nhịp điệu bài thơ; (2) Kỹ năng: Trẻ đọc thuộc thơ, đọc rõ lời, diễn cảm, biết ngắt nghỉ đúng nhịp thơ và trả lời câu hỏi mạch lạc; (3) Thái độ: Yêu thích thơ ca, cảm nhận được tình cảm/ý nghĩa giáo dục trong bài thơ.",
+                "prep_rules": "Tranh minh họa nội dung từng khổ thơ / sa bàn rối / slide hình ảnh thơ; nhạc nền nhẹ nhàng đọc thơ.",
+                "steps_guide": """
+                BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Dạy Thơ Mầm non:
+                - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Trò chuyện, câu đố hoặc tình huống dẫn dắt giới thiệu tên bài thơ, tên tác giả.
+                - Giai đoạn 2 (5-6 phút): 2. Cô đọc thơ diễn cảm:
+                  + Lần 1: Cô đọc diễn cảm kết hợp cử chỉ, nét mặt (không dùng tranh). Hỏi trẻ tên bài thơ, tên tác giả.
+                  + Lần 2: Cô đọc diễn cảm kết hợp tranh minh họa / sa bàn / hình ảnh.
+                - Giai đoạn 3 (7-8 phút): 3. Đàm thoại & Trích dẫn làm rõ ý thơ:
+                  + Cô đặt hệ thống câu hỏi theo trình tự nội dung bài thơ, kết hợp trích dẫn từng khổ thơ và giải thích từ khó để trẻ hiểu sâu sắc ý nghĩa bài thơ.
+                - Giai đoạn 4 (8-10 phút): 4. Dạy trẻ đọc thuộc thơ diễn cảm:
+                  + Dạy cả lớp đọc cùng cô (2-3 lần), sau đó luyện đọc theo tổ, nhóm bạn trai/bạn gái, cá nhân trẻ đọc diễn cảm (cô chú ý sửa ngọng, rèn ngữ điệu).
+                - Giai đoạn 5 (2-3 phút): 5. Củng cố & Kết thúc: Trò chơi ghép tranh theo nội dung thơ hoặc hát bài hát cùng chủ đề, nhận xét tuyên dương.
+                """
+            }
+        else:
+            return {
+                "genre_label": "Làm quen Văn học - Kể Truyện",
+                "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Kể Truyện lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhớ tên truyện, tên các nhân vật và hiểu trình tự diễn biến câu chuyện; (2) Kỹ năng: Trẻ nghe hiểu, trả lời câu hỏi rõ ràng, bắt chước được giọng điệu nhân vật và tập kể lại truyện theo tranh; (3) Thái độ: Cảm nhận được tính cách nhân vật và bài học giáo dục qua câu chuyện.",
+                "prep_rules": "Sa bàn rối / tranh minh họa các tình tiết truyện / sân khấu rối; mũ nhân vật cho trẻ đóng kịch.",
+                "steps_guide": """
+                BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Kể Truyện Mầm non:
+                - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Tạo tình huống xuất hiện nhân vật hoặc câu đố dẫn dắt vào tên câu chuyện.
+                - Giai đoạn 2 (6-7 phút): 2. Cô kể chuyện diễn cảm:
+                  + Lần 1: Cô kể diễn cảm thể hiện rõ giọng điệu từng nhân vật kết hợp cử chỉ điệu bộ.
+                  + Lần 2: Cô kể kết hợp tranh minh họa / sa bàn rối sinh động.
+                - Giai đoạn 3 (8-9 phút): 3. Đàm thoại & Trích dẫn làm rõ nội dung truyện:
+                  + Đặt câu hỏi giúp trẻ nhớ tên truyện, các nhân vật, diễn biến chính, giải thích từ khó và rút ra bài học giáo dục từ câu chuyện.
+                - Giai đoạn 4 (7-8 phút): 4. Trẻ tập kể chuyện / Đóng kịch nhân vật:
+                  + Cho trẻ kể nối tiếp theo tranh hoặc đội mũ nhân vật đóng kịch cùng cô.
+                - Giai đoạn 5 (2-3 phút): 5. Kết thúc: Nhận xét tuyên dương và chuyển hoạt động.
+                """
+            }
+
+    if "ngôn ngữ" in dom_low and ("chữ cái" in sub_low or "tập tô" in sub_low or "chữ cái" in route_low):
+        return {
+            "genre_label": f"Làm quen chữ cái ({sub_category})",
+            "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Làm quen chữ cái lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhận biết mặt chữ, phát âm chuẩn xác chữ cái mục tiêu và nắm được cấu tạo các nét chữ; (2) Kỹ năng: Phân biệt được điểm giống và khác nhau giữa các chữ cái, rèn kỹ năng tìm chữ trong từ/cầm bút tô trùng khít nét mờ; (3) Thái độ: Ngồi đúng tư thế, tập trung, yêu thích chữ viết.",
+            "prep_rules": "Thẻ chữ cái in thường/in hoa/viết thường kích thước lớn, tranh từ chứa chữ cái, nét chữ rời; rổ thẻ chữ cái cá nhân, hột hạt/dây xếp chữ (hoặc vở tập tô, bút chì).",
+            "steps_guide": """
+            BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Làm quen chữ cái:
+            - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Trò chơi / hình ảnh chứa từ khóa dẫn dắt rút ra thẻ chữ cái mới.
+            - Giai đoạn 2 (8-10 phút): 2. Làm quen chữ cái mới:
+              + Cô phát âm mẫu rõ ràng 3 lần -> cho cả lớp, tổ, nhóm, cá nhân phát âm (cô sửa ngọng).
+              + Phân tích cấu tạo các nét của chữ cái (gồm nét thẳng, nét cong tròn, nét móc...) và giới thiệu chữ in hoa - in thường - viết thường.
+            - Giai đoạn 3 (4-5 phút): 3. So sánh chữ cái: Cho trẻ so sánh điểm giống và khác nhau về cấu tạo nét giữa 2 chữ cái vừa học.
+            - Giai đoạn 4 (8-9 phút): 4. Trò chơi củng cố chữ cái (hoặc Thực hành tập tô):
+              + Tổ chức 2 trò chơi chữ cái ("Tìm chữ theo hiệu lệnh", "Xếp chữ bằng hột hạt / Thi đua gắn chữ"). Nếu tiết Tập tô: cô hướng dẫn tư thế ngồi, cách cầm bút và tô mẫu trước khi trẻ tô vở.
+            - Giai đoạn 5 (2 phút): 5. Kết thúc: Nhận xét tuyên dương, thu dọn đồ dùng.
+            """
+        }
+
+    if "thẩm mỹ" in dom_low and ("tạo hình" in sub_low or "tạo hình" in route_low):
+        is_sample_lesson = "mẫu" in art_type.lower()
+        if is_sample_lesson:
+            return {
+                "genre_label": "Tạo hình - Tiết theo mẫu",
+                "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Tạo hình (Tiết theo mẫu) lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhận biết được hình dáng, bố cục, màu sắc và chất liệu của vật mẫu/tranh mẫu; (2) Kỹ năng: Trẻ thực hiện đúng kỹ năng tạo hình (vẽ nét, nặn xoay tròn/lăn dọc, xé dán/cắt dán) theo trình tự cô hướng dẫn; (3) Thái độ: Kiên trì hoàn thành sản phẩm, biết giữ gìn sản phẩm của mình và của bạn.",
+                "prep_rules": "Vật mẫu / Tranh mẫu chuẩn của cô; giấy vẽ/đất nặn/giấy màu, bút sáp, bảng con, hồ dán, khăn lau tay đủ cho từng trẻ; giá trưng bày sản phẩm.",
+                "steps_guide": """
+                BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Tạo hình (Tiết theo mẫu):
+                - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Tình huống dẫn dắt giới thiệu sản phẩm mẫu của cô.
+                - Giai đoạn 2 (5-6 phút): 2. Quan sát & Đàm thoại vật mẫu / tranh mẫu:
+                  + Cho trẻ quan sát kỹ mẫu của cô, đặt câu hỏi phân tích đặc điểm hình dáng, màu sắc, bố cục cân đối của mẫu.
+                - Giai đoạn 3 (5-6 phút): 3. Cô làm mẫu & Phân tích kỹ năng tạo hình:
+                  + Cô làm mẫu từng bước từ đầu đến cuối kết hợp giải thích rõ ràng kỹ thuật (cầm bút/chia đất/xé giấy, bố cục giữa trang, tô màu đều).
+                  + Hỏi 2-3 trẻ nhắc lại cách làm và ý định thực hiện.
+                - Giai đoạn 4 (10-12 phút): 4. Trẻ thực hiện: Trẻ về bàn thực hiện sản phẩm; cô bật nhạc nhẹ không lời, đi từng bàn quan sát, nhắc tư thế ngồi và hỗ trợ trẻ còn lúng túng.
+                - Giai đoạn 5 (3-4 phút): 5. Trưng bày & Nhận xét sản phẩm: Cho trẻ mang sản phẩm lên giá trưng bày; mời trẻ nhận xét bài của bạn và của mình, cô nhận xét động viên tổng kết.
+                """
+            }
+        else:
+            return {
+                "genre_label": "Tạo hình - Tiết theo đề tài",
+                "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Tạo hình (Tiết theo đề tài) lứa tuổi {age_group}: (1) Kiến thức: Trẻ biết lựa chọn hình ảnh, màu sắc và bố cục để thể hiện đề tài theo ý tưởng riêng; (2) Kỹ năng: Vận dụng linh hoạt các kỹ năng tạo hình đã học để sáng tạo sản phẩm sinh động, cân đối; (3) Thái độ: Tự tin sáng tạo, yêu cái đẹp, biết trân trọng sản phẩm của mình và bạn.",
+                "prep_rules": "2-3 tranh/sản phẩm gợi ý mở rộng ý tưởng (khác nhau về bố cục, màu sắc để tránh trẻ sao chép rập khuôn); nguyên vật liệu tạo hình phong phú cho trẻ; giá trưng bày sản phẩm.",
+                "steps_guide": """
+                BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Tạo hình (Tiết theo đề tài):
+                - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Trò chuyện / câu chuyện gợi mở cảm xúc về đề tài sắp tạo hình.
+                - Giai đoạn 2 (5-6 phút): 2. Quan sát tranh gợi ý & Đàm thoại mở rộng ý tưởng:
+                  + Cô cho trẻ xem 2-3 tranh/sản phẩm gợi ý với các cách thể hiện khác nhau (LƯU Ý: Không làm mẫu áp đặt).
+                  + Đặt câu hỏi gợi mở trí tưởng tượng về hình dáng, màu sắc, chi tiết phụ.
+                - Giai đoạn 3 (4-5 phút): 3. Hỏi ý định sáng tạo của trẻ:
+                  + Mời 3-4 trẻ nêu lên ý định riêng: "Con định vẽ/nặn gì? Con sẽ bố cục ở đâu và dùng những màu sắc nào?" (Cô gợi ý kỹ năng thực hiện).
+                - Giai đoạn 4 (10-12 phút): 4. Trẻ thực hiện sáng tạo: Trẻ về bàn thực hiện theo ý tưởng riêng; cô bao quát, khích lệ sự sáng tạo độc đáo của từng trẻ.
+                - Giai đoạn 5 (3-4 phút): 5. Trưng bày & Nhận xét sản phẩm: Trưng bày sản phẩm, trẻ giới thiệu ý tưởng tác phẩm của mình, cô khen ngợi và kết thúc.
+                """
+            }
+
+    if "thẩm mỹ" in dom_low and ("âm nhạc" in sub_low or "âm nhạc" in route_low or "hát" in sub_low or "múa" in sub_low):
+        return {
+            "genre_label": f"Giáo dục Âm nhạc - {sub_category}",
+            "objective_rules": f"Mục tiêu BẮT BUỘC đúng chuyên môn Giáo dục Âm nhạc lứa tuổi {age_group}: (1) Kiến thức: Trẻ nhớ tên bài hát, tên tác giả và hiểu nội dung, tính chất vui tươi/nhẹ nhàng của bài hát; (2) Kỹ năng: Hát đúng giai điệu, rõ lời, thể hiện được sắc thái/vận động nhịp nhàng theo nhạc, hưởng ứng khi nghe cô hát; (3) Thái độ: Yêu thích ca hát, tự tin biểu diễn trước tập thể.",
+            "prep_rules": "Nhạc đệm (beat) bài hát trọng tâm và bài nghe hát; dụng cụ âm nhạc (xắc xô, phách tre, trống lắc, mũ múa); phương tiện trò chơi âm nhạc.",
+            "steps_guide": f"""
+            BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Giáo dục Âm nhạc:
+            - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Trò chuyện / hình ảnh dẫn dắt vào chủ đề âm nhạc.
+            - Giai đoạn 2 (10-12 phút): 2. Nội dung trọng tâm ({sub_category}):
+              + Cô hát/làm mẫu lần 1 (không nhạc) và lần 2 (kết hợp nhạc đệm và điệu bộ minh họa). Giới thiệu tên bài hát, tên tác giả và nội dung bài.
+              + Dạy trẻ hát/vận động từng câu cho đến hết bài; luyện tập luân phiên theo cả lớp, tổ, nhóm bạn trai/gái, cá nhân biểu diễn (cô sửa cao độ, nhịp phách).
+            - Giai đoạn 3 (5-6 phút): 3. Nội dung kết hợp - Nghe hát:
+              + Cô giới thiệu và hát diễn cảm cho trẻ nghe một bài hát dân ca / thiếu nhi cùng chủ đề (lần 1 hát tình cảm, lần 2 kết hợp múa minh họa và khuyến khích trẻ hưởng ứng).
+            - Giai đoạn 4 (5-6 phút): 4. Trò chơi âm nhạc: Tổ chức 1 trò chơi âm nhạc ("Nghe giai điệu đoán tên bài hát", "Tai ai tinh", "Vũ điệu hóa đá") có luật chơi rõ ràng.
+            - Giai đoạn 5 (2 phút): 5. Kết thúc: Nhận xét tuyên dương và chuyển hoạt động.
+            """
+        }
+
+    return {
+        "genre_label": f"{domain} - {sub_category} ({route_type})",
+        "objective_rules": f"Mục tiêu BẮT BUỘC bám sát đề tài '{domain} - {sub_category}' cho trẻ {age_group}: (1) Kiến thức: Trẻ nhận biết, gọi tên đúng và nêu được đặc điểm nổi bật, ích lợi của đối tượng khám phá; (2) Kỹ năng: Rèn kỹ năng quan sát, so sánh, phân loại và diễn đạt mạch lạc; (3) Thái độ: Hào hứng khám phá, biết hợp tác và giữ gìn vệ sinh/môi trường.",
+        "prep_rules": "Vật thật / mô hình trực quan kích thước lớn, bộ thẻ hình phân loại cho nhóm 4 trẻ và cá nhân; không gian lớp học sạch sẽ, an toàn.",
+        "steps_guide": """
+        BẮT BUỘC chia đúng 5 giai đoạn chuẩn của tiết Khám phá / Kỹ năng:
+        - Giai đoạn 1 (3-4 phút): 1. Ổn định - Gây hứng thú: Tình huống bất ngờ / câu đố dẫn dắt vào đề tài khám phá.
+        - Giai đoạn 2 (8-10 phút): 2. Khám phá trải nghiệm & Đàm thoại sâu: Cho trẻ quan sát trực quan bằng đa giác quan, đặt hệ thống câu hỏi phân tầng giúp trẻ phát hiện đặc điểm, cấu tạo, ích lợi; cô chốt kiến thức chuẩn xác.
+        - Giai đoạn 3 (8-10 phút): 3. Thực hành trải nghiệm & Mở rộng: Chia nhóm 4 trẻ thực hành phân loại/sắp xếp/trải nghiệm tình huống; so sánh mở rộng.
+        - Giai đoạn 4 (4-5 phút): 4. Trò chơi củng cố: Tổ chức trò chơi thi đua theo đội (nêu rõ Luật chơi, Cách chơi) giúp trẻ khắc sâu kiến thức.
+        - Giai đoạn 5 (2-3 phút): 5. Kết thúc: Nhận xét tuyên dương, giáo dục nhẹ nhàng và thu dọn đồ dùng.
+        """
+    }
+
+# ==========================================
 # BỘ LỌC, KẺ BẢNG HTML & XUẤT WORD CHUẨN ĐẸP
 # ==========================================
 def clean_markdown_text(raw_text: str) -> str:
@@ -103,6 +302,7 @@ def clean_markdown_text(raw_text: str) -> str:
 
 FULL_BOLD_PREFIXES = (
     'GIÁO ÁN', 'KẾ HOẠCH', 'SỔ CHỦ ĐỀ', 'ĐỀ TÀI', 'CHỦ ĐỀ', 'Hoạt động 1', 'Hoạt động 2', 'Hoạt động 3',
+    'Hoạt động 4', 'Hoạt động 5', 'Giai đoạn 1', 'Giai đoạn 2', 'Giai đoạn 3', 'Giai đoạn 4', 'Giai đoạn 5',
     '1. THỨ', '2. THỨ', '3. THỨ', '4. THỨ', '5. THỨ', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU',
     'BÀI THƠ:', 'BÀI ĐỒNG DAO:', 'HỆ THỐNG CÂU ĐỐ', 'TRÒ CHƠI VẬN ĐỘNG', 'MẪU TIN NHẮN', 'LỜI NHẬN XÉT',
     'Ý TƯỞNG LÀM ĐỒ DÙNG', 'KỊCH BẢN DẠY NHANH', 'KỊCH BẢN VIDEO AI', 'PHIẾU HỌC TẬP', 'TRÒ CHƠI POWERPOINT',
@@ -124,10 +324,10 @@ LABEL_BOLD_PREFIXES = (
     '- Góc Phân vai:', '- Góc Xây dựng', '- Góc Nghệ thuật', '- Góc Tạo hình:', '- Góc Học tập',
     '- Góc Âm nhạc:', '- Góc Khám phá', '- Góc Thiên nhiên', '- Tuần 1:', '- Tuần 2:', '- Tuần 3:',
     '- Tuần 4:', '- Tuần 5:', 'Lớp:', 'Chủ đề:', 'Chủ đề lớn:', 'Chủ đề nhánh:', 'Lĩnh vực phát triển:',
-    'Tên hoạt động:', 'Độ tuổi:', 'Thời lượng:', 'Thời gian:', 'Hình thức tổ chức:', 'Mức độ tích hợp:',
-    'Người soạn:', 'Thời gian thực hiện:', 'Loại hoạt động:', 'Hướng tiếp cận:', '- Thời lượng:',
-    '- Hình ảnh:', '- Lời thoại:', '- Âm thanh:', '- Prompt tiếng Anh:', '- Câu hỏi:', '- Đáp án đúng:',
-    '- Hiệu ứng:', '- Tư duy:', '- Giao tiếp:', '- Hợp tác:', '- Giải quyết vấn đề:'
+    'Thể loại tiết:', 'Tên hoạt động:', 'Độ tuổi:', 'Thời lượng:', 'Thời gian:', 'Hình thức tổ chức:',
+    'Mức độ tích hợp:', 'Người soạn:', 'Thời gian thực hiện:', 'Loại hoạt động:', 'Hướng tiếp cận:',
+    '- Thời lượng:', '- Hình ảnh:', '- Lời thoại:', '- Âm thanh:', '- Prompt tiếng Anh:', '- Câu hỏi:',
+    '- Đáp án đúng:', '- Hiệu ứng:', '- Tư duy:', '- Giao tiếp:', '- Hợp tác:', '- Giải quyết vấn đề:'
 )
 
 def is_roman_section(line_s: str) -> bool:
@@ -177,6 +377,8 @@ def render_html_table(table_lines: list, font_size_pt: int) -> str:
         return ""
 
     num_cols = max(len(r) for r in parsed_rows)
+    header_first_col = parsed_rows[0][0].lower() if parsed_rows and parsed_rows[0] else ""
+
     if num_cols == 6:
         col_widths = ["15%", "17%", "17%", "17%", "17%", "17%"]
     elif num_cols == 5:
@@ -186,7 +388,10 @@ def render_html_table(table_lines: list, font_size_pt: int) -> str:
     elif num_cols == 3:
         col_widths = ["14%", "48%", "38%"]
     elif num_cols == 2:
-        col_widths = ["28%", "72%"]
+        if "cô" in header_first_col or "giáo viên" in header_first_col:
+            col_widths = ["58%", "42%"]
+        else:
+            col_widths = ["28%", "72%"]
     else:
         col_widths = [f"{int(100/num_cols)}%"] * num_cols
 
@@ -293,6 +498,7 @@ def export_docx_from_text(text_content: str, info: dict, custom_template=None, f
             return
 
         num_cols = max(len(r) for r in parsed_rows)
+        header_first_col = parsed_rows[0][0].lower() if parsed_rows and parsed_rows[0] else ""
         tbl = doc.add_table(rows=len(parsed_rows), cols=num_cols)
         tbl.style = 'Table Grid'
 
@@ -305,7 +511,10 @@ def export_docx_from_text(text_content: str, info: dict, custom_template=None, f
         elif num_cols == 3:
             widths = [Inches(1.0), Inches(3.2), Inches(2.5)]
         elif num_cols == 2:
-            widths = [Inches(1.8), Inches(4.9)]
+            if "cô" in header_first_col or "giáo viên" in header_first_col:
+                widths = [Inches(3.9), Inches(2.8)]
+            else:
+                widths = [Inches(1.8), Inches(4.9)]
         else:
             widths = [Inches(6.7 / num_cols)] * num_cols
 
@@ -706,100 +915,105 @@ def delete_plan_by_id(plan_id):
         pass
 
 # =========================================================================
-# BỘ CỨU CÁNH CHUYÊN SÂU CHUẨN BẢNG 4 CỘT & BỘ CÔNG CỤ NÂNG CAO
+# BỘ CỨU CÁNH DỰ PHÒNG ĐÚNG THEO THỂ LOẠI & ĐỊNH DẠNG (1, 2, 3, 4 CỘT)
 # =========================================================================
 def generate_instant_pedagogical_plan(info: dict) -> str:
-    topic = info.get("topic", "Bé khám phá hành trình lớn lên của hạt đậu").strip()
+    topic = info.get("topic", "Hoạt động học").strip()
     domain = info.get("domain", "Nhận thức")
     sub_cat = info.get("sub_category", "Khám phá")
-    route = info.get("route_type", "Khám phá khoa học")
+    route = info.get("route_type", "Hoạt động chung")
     art_type = info.get("art_type", "")
     age = info.get("age", "4-5 tuổi")
-    theme = info.get("theme", "Thế giới thực vật")
+    theme = info.get("theme", "Chủ đề năm học")
     teacher = info.get("teacher", "Nguyễn Thị Thanh Vân").strip() or "Giáo viên"
     school = info.get("school", "Trường Mầm Non Phước Thạnh").strip() or "Trường Mầm Non"
     class_name = info.get("class_name", "Lớp Mẫu giáo Nhỡ").strip() or "Lớp Mẫu giáo"
     extras_list = info.get("extras", [])
-    extras_str = ", ".join(extras_list) if extras_list else "Ứng dụng công nghệ AI, Giáo dục Cảm xúc - Xã hội (SEL)"
-    custom_ideas = info.get("custom_ideas", "").strip()
-    existing_tools = info.get("existing_tools", "").strip()
-    disp_fmt = info.get("display_format", "Bảng 4 cột chuẩn (Mẫu YouTube)")
+    extras_str = ", ".join(extras_list) if extras_list else "Bám sát chương trình GDMN"
+    disp_fmt = info.get("display_format", "Bảng 4 cột chuẩn")
 
+    blueprint = get_pedagogical_blueprint(
+        info.get("activity_type", "Hoạt động học có chủ đích"),
+        domain, sub_cat, route, art_type, age
+    )
     art_note = f" ({art_type})" if art_type else ""
 
-    header_block = f"""GIÁO ÁN HOẠT ĐỘNG HỌC CÓ CHỦ ĐÍCH
+    header_block = f"""GIÁO ÁN {info.get('activity_type', 'HOẠT ĐỘNG HỌC CÓ CHỦ ĐÍCH').upper()}
 Trường: {school} | Lớp: {class_name} | Người soạn: {teacher}
 Chủ đề: {theme}
 Lĩnh vực phát triển: {domain} ({sub_cat} - {route})
-Tên hoạt động: {topic}{art_note}
+Thể loại tiết: {blueprint['genre_label']}{art_note}
+Tên hoạt động: {topic}
 Độ tuổi: {age}
 Thời lượng: 30 phút
-Hình thức tổ chức: Cả lớp, nhóm 4 trẻ, cá nhân
+Định dạng trình bày: {disp_fmt}
 Mức độ tích hợp: {extras_str}
 
 I. MỤC TIÊU HOẠT ĐỘNG
 1. Kiến thức:
-- Trẻ nhận biết và gọi tên được các đặc điểm nổi bật, cấu tạo và quy trình phát triển của nội dung bài học: {topic}{art_note}.
-- Trẻ hiểu được lợi ích, ý nghĩa thực tế của {topic} đối với đời sống con người và môi trường xung quanh.
+- Trẻ nắm vững nội dung cốt lõi của đề tài '{topic}' đúng theo đặc trưng thể loại {blueprint['genre_label']}.
+- Trẻ hiểu được cách thực hiện các yêu cầu của hoạt động phù hợp với lứa tuổi {age}.
 2. Kỹ năng:
-- Trẻ thực hiện thành thạo thao tác trải nghiệm, quan sát có chủ đích, so sánh và phân loại theo nhóm 4 bạn.
-- Trẻ rèn luyện kỹ năng quan sát, diễn đạt ngôn ngữ mạch lạc, trả lời câu hỏi trọn vẹn câu và tự tin chia sẻ ý kiến trước lớp.
+- Rèn luyện kỹ năng chuyên môn đặc trưng của {blueprint['genre_label']}.
+- Phát triển khả năng quan sát, ghi nhớ, diễn đạt ngôn ngữ mạch lạc và tự tin tham gia hoạt động.
 3. Thái độ (Giáo dục Cảm xúc - Xã hội - SEL):
-- Trẻ tích cực, hào hứng tham gia hoạt động trải nghiệm và biết bảo vệ môi trường, giữ gìn sản phẩm.
-- Trẻ biết kiên nhẫn chờ đợi đến lượt, lắng nghe và tôn trọng ý kiến của bạn trong nhóm.
-- Trẻ biết chia sẻ niềm vui và hỗ trợ bạn cùng thực hiện nhiệm vụ.
+- Trẻ tích cực, hào hứng tham gia hoạt động, biết lắng nghe hiệu lệnh của cô và hợp tác cùng bạn bè.
+- Có ý thức giữ gìn đồ dùng, sản phẩm và vệ sinh lớp học.
 4. Năng lực hình thành:
-- Tư duy: Tự quan sát, nhận ra sự thay đổi về kích thước, hình dạng và bản chất của sự vật qua từng giai đoạn.
-- Giao tiếp: Trẻ sử dụng từ ngữ rõ ràng, mạch lạc để mô tả suy nghĩ và trả lời câu hỏi của cô.
-- Hợp tác: Biết chia sẻ đồ dùng, phân công công việc trong nhóm và phối hợp nhịp nhàng với bạn.
-- Giải quyết vấn đề: Tự nhận biết và điều chỉnh thao tác khi gặp tình huống chưa đúng trong quá trình thực hành.
+- Tư duy: Phân tích, ghi nhớ và thực hiện đúng trình tự các bước hoạt động.
+- Giao tiếp: Trả lời câu hỏi rõ ràng, tròn câu, tự tin chia sẻ cùng cô và các bạn.
+- Hợp tác: Biết phối hợp, chia sẻ đồ dùng và chờ đến lượt khi tham gia cùng nhóm.
+- Giải quyết vấn đề: Tự nhận biết và điều chỉnh thao tác cho đúng hướng dẫn.
 
 II. CHUẨN BỊ
 1. Đồ dùng của cô:
-- Video AI ngắn (thời lượng 30 giây) minh họa sinh động nội dung '{topic}' kết hợp âm thanh vui tươi.
-- Tivi màn hình chỉnh lớn, loa bluetooth, nhạc không lời êm dịu và bài hát theo chủ đề {theme}.
-- Bộ thẻ hình ảnh minh họa trực quan quy trình 4 bước và mẫu vật thật kích thước lớn.{f' Đồ dùng hiện có: {existing_tools}.' if existing_tools else ''}{f' Ý tưởng riêng của cô: {custom_ideas}.' if custom_ideas else ''}
-2. Đồ dùng của trẻ (Chia theo nhóm 4 trẻ và cá nhân):
-- Mỗi nhóm 4 trẻ có: 1 khay nhựa đựng học liệu, bộ thẻ hình sắp xếp trình tự và vật thật trải nghiệm trực tiếp.
-- Mỗi trẻ có: Bảng con/khay cá nhân, bộ đồ dùng thực hành đủ số lượng, khăn lau tay sạch sẽ.
+- {blueprint['prep_rules']}
+2. Đồ dùng của trẻ:
+- Đồ dùng thực hành cá nhân và theo nhóm đủ số lượng cho 100% trẻ trong lớp.
 3. Môi trường & An toàn:
-- Sắp xếp lớp học gọn gàng, sạch sẽ, thoáng mát; thảm trải phòng học sạch để trẻ ngồi vòng cung.
-- Đảm bảo an toàn tuyệt đối: Đồ dùng không sắc nhọn, nhắc trẻ không đưa vật nhỏ vào mũi/miệng.
+- Không gian tổ chức sạch sẽ, thoáng mát, bố trí đội hình hợp lý và đảm bảo an toàn tuyệt đối cho trẻ.
 
 III. TIẾN TRÌNH HOẠT ĐỘNG"""
 
     if "4 cột" in disp_fmt:
         table_block = f"""| Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
 | --- | --- | --- | --- |
-| 3 - 4 phút | 1. Ổn định - Gây hứng thú (Xem video AI):<br>- Cô mở nhạc vui tươi, tập trung trẻ ngồi vòng cung trên thảm:<br>+ Cô nói: "Chào mừng các bé yêu lớp {class_name} đến với tiết học kỳ diệu ngày hôm nay!"<br>- Cô mở video AI (30 giây) minh họa sinh động về '{topic}'.<br>- Hệ thống câu hỏi gợi mở tư duy:<br>+ Đố: "Các con vừa được xem bạn nhỏ trong video khám phá điều gì nào?"<br>+ Hỏi: "Con thấy điều gì đặc biệt nhất xuất hiện trên màn hình?"<br>+ Khơi: "Điều kỳ diệu gì sẽ xảy ra tiếp theo khi chúng mình tự tay khám phá '{topic}' nhỉ?" | - Trẻ chú ý quan sát màn hình, tỏ ra hào hứng, thích thú.<br>- Trẻ trả lời: "Dạ về {topic} ạ!"<br>- Trẻ giơ tay phát biểu: "Con thấy màu sắc rất đẹp và sinh động ạ!" | - Khen ngợi trẻ quan sát tốt.<br>- Với trẻ nhút nhát: Cô đến gần, trao đổi riêng, gợi mở từ khóa để trẻ tự tin trả lời. |
-| 8 - 10 phút | 2. Khám phá trọng tâm & Đàm thoại sâu:<br>- Cô chia trẻ về các nhóm 4 bạn, phát vật thật và bộ thẻ hình cho từng nhóm.<br>- Cô hướng dẫn trẻ quan sát bằng đa giác quan (nhìn, sờ, ngửi) và sắp xếp thẻ theo trình tự:<br>+ Cô hỏi: "Nhóm nào giỏi cho cô biết đặc điểm nổi bật của '{topic}' gồm những gì?"<br>+ Cô hỏi mở rộng: "Vì sao '{topic}' lại quan trọng và có ích đối với cuộc sống của chúng ta?"<br>- Cô chốt kiến thức chuẩn xác, ngắn gọn kết hợp hiệu ứng hình ảnh minh họa. | - Trẻ về nhóm 4 bạn, cùng nhau sờ, quan sát vật thật và thảo luận sôi nổi.<br>- Đại diện nhóm trả lời mạch lạc theo suy nghĩ của trẻ.<br>- Cả lớp vỗ tay hưởng ứng ý kiến hay của bạn. | - Quan sát sự hợp tác của các nhóm 4 trẻ.<br>- Nhắc nhở trẻ không tranh giành đồ dùng, biết nhường bạn quan sát cùng. |
-| 10 phút | 3. Thực hành - Trải nghiệm (Tự tay thao tác):<br>- Cô nêu nhiệm vụ thực hành và làm mẫu từng bước rõ ràng:<br>+ Bước 1: Chuẩn bị khay đồ dùng cá nhân ngay ngắn.<br>+ Bước 2: Thực hiện thao tác chính với '{topic}' theo đúng trình tự.<br>+ Bước 3: Kiểm tra và hoàn thiện sản phẩm của mình.<br>- Cô giao nhiệm vụ: "Các con hãy khéo léo thực hiện từng bước nhé, bạn nào xong trước có thể giúp đỡ bạn bên cạnh!"<br>- Cô đi từng bàn quan sát, hỗ trợ kỹ thuật. | - Trẻ ngồi vào vị trí thực hành.<br>- Trẻ chăm chú thực hiện từng bước theo hướng dẫn của cô.<br>- Trẻ vui mừng khoe sản phẩm với cô và các bạn trong nhóm. | - Hỗ trợ kịp thời những trẻ thao tác còn lúng túng.<br>- Gợi ý mở rộng thêm chi tiết sáng tạo cho những trẻ làm nhanh và khéo tay. |
-| 3 phút | 4. Trò chơi củng cố: "Ai Nhanh Trí Hơn":<br>- Cô phổ biến luật chơi và cách chơi:<br>+ Chia lớp thành 2 đội thi đua bật qua vòng thể dục lên gắn đúng thẻ hình về '{topic}'.<br>+ Thời gian chơi tính bằng 1 bản nhạc vui nhộn.<br>- Cô tổ chức cho trẻ chơi 2 lượt, cùng trẻ kiểm tra kết quả. | - Trẻ hào hứng xếp hàng thành 2 đội.<br>- Trẻ bật qua vòng và gắn thẻ đúng yêu cầu, cổ vũ bạn nhiệt tình.<br>- Cả lớp cùng cô đếm số thẻ đúng của 2 đội. | - Quan sát đảm bảo an toàn khi trẻ bật qua vòng.<br>- Động viên tinh thần đoàn kết của cả hai đội chơi. |
-| 3 phút | 5. Kết thúc - Nhận xét - Chuyển hoạt động:<br>- Cô tập trung trẻ lại, nhận xét tuyên dương sự cố gắng của cả lớp:<br>+ Cô nói: "Hôm nay cô thấy bạn nào cũng rất giỏi, khéo léo và biết hợp tác cùng bạn!"<br>- Nhắc trẻ thu dọn đồ dùng gọn gàng, rửa tay sạch sẽ và chuyển sang hoạt động tiếp theo. | - Trẻ vỗ tay vui sướng khi được cô khen.<br>- Trẻ tự giác thu dọn khay đồ dùng cất đúng nơi quy định và đi rửa tay. | - Nhắc nhở nhẹ nhàng trẻ giữ gìn vệ sinh chung sau khi hoàn thành tiết học. |"""
+| 3 - 4 phút | 1. Ổn định tổ chức - Gây hứng thú:<br>- Cô tập trung trẻ, trò chuyện/hát/đố vui dẫn dắt vào đề tài '{topic}' ({blueprint['genre_label']}).<br>- Cô nói: "Hôm nay cô con mình sẽ cùng tham gia tiết {blueprint['genre_label']} với đề tài {topic} nhé!" | - Trẻ hào hứng tập trung bên cô.<br>- Trẻ chú ý lắng nghe và trả lời câu hỏi gợi mở. | - Tạo tâm thế vui tươi, bao quát trẻ nhút nhát. |
+| 8 - 10 phút | 2. Hướng dẫn / Khám phá trọng tâm ({blueprint['genre_label']}):<br>- Cô thực hiện đúng quy trình sư phạm đặc trưng của {blueprint['genre_label']} cho đề tài '{topic}'.<br>- Đặt hệ thống câu hỏi gợi mở giúp trẻ nắm vững trọng tâm bài học. | - Trẻ quan sát, lắng nghe cô hướng dẫn/làm mẫu.<br>- Trẻ tích cực giơ tay phát biểu ý kiến. | - Quan sát mức độ tập trung của trẻ, nhấn mạnh kỹ năng trọng tâm. |
+| 10 - 12 phút | 3. Trẻ thực hành / Luyện tập kỹ năng:<br>- Tổ chức cho trẻ thực hành theo cả lớp, tổ, nhóm và cá nhân đúng đặc trưng {blueprint['genre_label']}.<br>- Cô đi từng nhóm quan sát, động viên và sửa sai kịp thời. | - Trẻ hăng hái tham gia luyện tập/thực hành.<br>- Trẻ hỗ trợ nhau trong nhóm. | - Hỗ trợ riêng trẻ thao tác chậm; nâng cao yêu cầu với trẻ khá giỏi. |
+| 3 - 4 phút | 4. Trò chơi củng cố / Trưng bày nhận xét:<br>- Tổ chức trò chơi củng cố kiến thức hoặc trưng bày nhận xét sản phẩm gắn với '{topic}'. | - Trẻ tham gia trò chơi sôi nổi, đúng luật / tự tin nhận xét bài. | - Đảm bảo an toàn và công bằng giữa các đội chơi. |
+| 2 - 3 phút | 5. Kết thúc - Nhận xét - Chuyển hoạt động:<br>- Cô nhận xét tuyên dương cả lớp, giáo dục nhẹ nhàng và hướng dẫn trẻ thu dọn đồ dùng. | - Trẻ vui vẻ lắng nghe cô khen và cất đồ dùng gọn gàng. | - Nhắc nhở trẻ giữ vệ sinh cá nhân và lớp học. |"""
     elif "3 cột" in disp_fmt:
         table_block = f"""| Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
 | --- | --- | --- |
-| 3 - 4 phút | 1. Ổn định - Gây hứng thú:<br>- Cô mở nhạc chủ đề {theme}, trò chuyện dẫn dắt vào bài '{topic}'.<br>- Cô đặt câu hỏi gợi mở: "Các con thấy điều gì đặc biệt trong món quà hôm nay?" | - Trẻ hát, vận động vui tươi.<br>- Trẻ chú ý quan sát và hào hứng trả lời câu hỏi của cô. |
-| 18 - 20 phút | 2. Nội dung trọng tâm (Khám phá & Thực hành):<br>- Bước 1: Cho trẻ quan sát vật thật, đàm thoại phân tích đặc điểm của '{topic}'.<br>- Bước 2: Cô làm mẫu và tổ chức cho trẻ thực hành trải nghiệm theo nhóm 4 trẻ.<br>- Bước 3: Tổ chức trò chơi vận động củng cố kiến thức bài học. | - Trẻ quan sát, thảo luận nhóm và tự tin trả lời.<br>- Trẻ thực hành thao tác khéo léo.<br>- Trẻ tham gia trò chơi sôi nổi, đúng luật. |
-| 3 - 4 phút | 3. Kết thúc - Nhận xét:<br>- Cô nhận xét, tuyên dương cả lớp, giáo dục kỹ năng và hướng dẫn thu dọn đồ dùng. | - Trẻ lắng nghe cô khen, tự giác cất đồ dùng gọn gàng. |"""
+| 3 - 4 phút | 1. Ổn định tổ chức - Gây hứng thú:<br>- Cô tập trung trẻ, trò chuyện/hát/đố vui dẫn dắt vào đề tài '{topic}' ({blueprint['genre_label']}).<br>- Cô nói: "Hôm nay cô con mình sẽ cùng tham gia tiết {blueprint['genre_label']} với đề tài {topic} nhé!" | - Trẻ hào hứng tập trung bên cô.<br>- Trẻ chú ý lắng nghe và trả lời câu hỏi gợi mở. |
+| 18 - 20 phút | 2. Nội dung trọng tâm ({blueprint['genre_label']}):<br>- Bước 1: Cô hướng dẫn / làm mẫu / đàm thoại trọng tâm '{topic}'.<br>- Bước 2: Tổ chức cho trẻ thực hành, luyện tập kỹ năng theo lớp, tổ, nhóm và cá nhân.<br>- Bước 3: Tổ chức trò chơi củng cố / trưng bày nhận xét sản phẩm. | - Trẻ quan sát, lắng nghe cô hướng dẫn và giơ tay trả lời.<br>- Trẻ hăng hái thực hành, luyện tập đúng yêu cầu.<br>- Trẻ tham gia trò chơi sôi nổi, đúng luật. |
+| 2 - 3 phút | 3. Kết thúc - Nhận xét - Chuyển hoạt động:<br>- Cô nhận xét tuyên dương cả lớp, giáo dục nhẹ nhàng và hướng dẫn trẻ thu dọn đồ dùng. | - Trẻ vui vẻ lắng nghe cô khen và cất đồ dùng gọn gàng. |"""
+    elif "2 cột" in disp_fmt:
+        table_block = f"""| Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+| --- | --- |
+| 1. Ổn định tổ chức - Gây hứng thú (3 - 4 phút):<br>- Cô tập trung trẻ, trò chuyện/hát/đố vui dẫn dắt vào đề tài '{topic}' ({blueprint['genre_label']}).<br>- Cô nói: "Hôm nay cô con mình sẽ cùng tham gia tiết {blueprint['genre_label']} với đề tài {topic} nhé!" | - Trẻ hào hứng tập trung bên cô.<br>- Trẻ chú ý lắng nghe và trả lời câu hỏi gợi mở của cô. |
+| 2. Nội dung trọng tâm - {blueprint['genre_label']} (20 - 22 phút):<br>- Bước 1: Cô hướng dẫn / làm mẫu / đàm thoại trọng tâm '{topic}', đặt hệ thống câu hỏi phân tầng gợi mở tư duy.<br>- Bước 2: Tổ chức cho trẻ thực hành, luyện tập kỹ năng theo cả lớp, tổ, nhóm và cá nhân; cô bao quát hỗ trợ từng trẻ.<br>- Bước 3: Tổ chức trò chơi củng cố / trưng bày nhận xét sản phẩm. | - Trẻ chú ý quan sát, lắng nghe và tích cực giơ tay phát biểu ý kiến.<br>- Trẻ hăng hái thực hành, luyện tập đúng kỹ thuật và phối hợp cùng bạn.<br>- Trẻ tham gia trò chơi sôi nổi, đúng luật. |
+| 3. Kết thúc - Nhận xét - Chuyển hoạt động (2 - 3 phút):<br>- Cô nhận xét tuyên dương cả lớp, giáo dục nhẹ nhàng và hướng dẫn trẻ thu dọn đồ dùng. | - Trẻ vui vẻ lắng nghe cô khen và tự giác cất đồ dùng gọn gàng. |"""
     else:
         table_block = f"""Hoạt động 1: Ổn định tổ chức, gây hứng thú (3 - 4 phút)
-- Cô tập trung trẻ, mở nhạc vui tươi theo chủ đề {theme} và dẫn dắt giới thiệu đề tài '{topic}'.
-- Cô đặt câu hỏi gợi mở để kích thích trí tò mò của trẻ.
+- Cô tập trung trẻ, trò chuyện/hát/đố vui dẫn dắt vào đề tài '{topic}' ({blueprint['genre_label']}).
+- Cô nói: "Hôm nay cô con mình sẽ cùng tham gia tiết {blueprint['genre_label']} với đề tài {topic} nhé!"
+- Trẻ hào hứng tập trung bên cô và trả lời câu hỏi gợi mở.
 
-Hoạt động 2: Nội dung trọng tâm (20 - 22 phút)
-- Bước 1: Khám phá trải nghiệm thực tế & Đàm thoại sâu về đặc điểm, lợi ích của '{topic}'.
-- Bước 2: Thực hành trải nghiệm theo nhóm 4 trẻ và cá nhân; cô bao quát hỗ trợ từng trẻ.
-- Bước 3: Trò chơi củng cố 'Ai Nhanh Trí Hơn' giúp trẻ khắc sâu kiến thức.
+Hoạt động 2: Nội dung trọng tâm - {blueprint['genre_label']} (20 - 22 phút)
+- Bước 1: Cô hướng dẫn / làm mẫu / đàm thoại trọng tâm '{topic}', đặt câu hỏi gợi mở giúp trẻ nắm vững kiến thức, kỹ năng.
+- Bước 2: Tổ chức cho trẻ thực hành, luyện tập theo cả lớp, tổ, nhóm và cá nhân; cô bao quát sửa sai và hỗ trợ trẻ.
+- Bước 3: Tổ chức trò chơi củng cố / trưng bày nhận xét sản phẩm gắn với '{topic}'.
 
-Hoạt động 3: Kết thúc hoạt động (3 phút)
-- Cô nhận xét, tuyên dương cả lớp, giáo dục trẻ và hướng dẫn thu dọn đồ dùng gọn gàng."""
+Hoạt động 3: Kết thúc hoạt động (2 - 3 phút)
+- Cô nhận xét tuyên dương cả lớp, giáo dục nhẹ nhàng và hướng dẫn trẻ thu dọn đồ dùng gọn gàng."""
 
     footer_block = f"""
 IV. ĐÁNH GIÁ CUỐI NGÀY
-- Tình trạng sức khỏe: 100% trẻ khỏe mạnh, tinh thần thoải mái, tham gia tích cực từ đầu đến cuối tiết học.
-- Trạng thái cảm xúc, thái độ: Trẻ vui vẻ, hào hứng, tự tin phát biểu xây dựng bài và biết hợp tác chia sẻ cùng bạn.
-- Kiến thức, kỹ năng: Đa số trẻ nắm vững kiến thức trọng tâm bài '{topic}', thực hiện đúng các bước thao tác; cô đã hỗ trợ kịp thời các trẻ còn nhút nhát."""
+- Tình trạng sức khỏe: 100% trẻ khỏe mạnh, tham gia tích cực từ đầu đến cuối hoạt động.
+- Trạng thái cảm xúc, thái độ: Trẻ vui vẻ, hào hứng, tự tin tương tác cùng cô và bạn.
+- Kiến thức, kỹ năng: Đa số trẻ đạt mục tiêu đặc trưng của thể loại {blueprint['genre_label']} với đề tài '{topic}'; cô đã hỗ trợ kịp thời các trẻ còn chậm."""
 
     return clean_markdown_text(f"{header_block}\n{table_block}\n{footer_block}")
 
@@ -816,6 +1030,35 @@ def generate_instant_digital_plan(info: dict) -> str:
     num_kids = info.get("num_children", 25)
     digital_equip = info.get("digital_equip", "Máy tính kết nối tivi thông minh, loa bluetooth")
     digital_tools = ", ".join(info.get("digital_tools", ["Bảng tương tác", "Canva", "Video AI"]))
+    disp_fmt = info.get("display_format", "Bảng 4 cột chuẩn")
+
+    if "2 cột" in disp_fmt:
+        body_sec = f"""| Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+| --- | --- |
+| 1. Mở đầu - Khơi gợi hứng thú với Trợ lý AI (3 - 5 phút):<br>- Cô bật màn hình tương tác giới thiệu nhân vật hoạt hình AI chào đón cả lớp, đặt câu đố vui dẫn dắt trẻ khám phá '{topic}'. | - Trẻ thích thú vẫy tay chào nhân vật AI, sôi nổi đoán câu đố và gọi tên bài học. |
+| 2. Trọng tâm - Khám phá Đa phương tiện & Tương tác số (20 - 25 phút):<br>- Bước 1: Trẻ trải nghiệm vật thật kết hợp quan sát video 3D trên tivi.<br>- Bước 2: Mời đại diện các nhóm lên chạm màn hình tương tác kéo thả, phân loại đúng - sai.<br>- Bước 3: Tổ chức trò chơi số hóa theo đội thi đua giải mã ô chữ. | - Trẻ sờ, ngửi vật thật và đối chiếu với mô hình 3D trên màn hình.<br>- Trẻ thực hiện thao tác chạm màn hình chính xác, tự tin.<br>- Các đội thi đua hào hứng. |
+| 3. Kết thúc & Giáo dục nhẹ nhàng (2 - 3 phút):<br>- Cô và nhân vật AI tuyên dương cả lớp, nhắc trẻ bảo vệ đôi mắt khi xem tivi ở nhà. | - Trẻ cùng cô tập động tác chớp mắt thư giãn và hát bài hát kết thúc. |"""
+    elif "3 cột" in disp_fmt:
+        body_sec = f"""| Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+| --- | --- | --- |
+| 3 - 5 phút | 1. Mở đầu - Khơi gợi hứng thú với Trợ lý AI:<br>- Cô bật màn hình tương tác giới thiệu nhân vật AI chào đón cả lớp, dẫn dắt vào '{topic}'. | - Trẻ thích thú vẫy tay chào nhân vật AI, sôi nổi đoán câu đố. |
+| 20 - 25 phút | 2. Trọng tâm - Khám phá Đa phương tiện & Tương tác số:<br>- Trẻ trải nghiệm vật thật kết hợp video 3D, chạm màn hình tương tác và chơi trò chơi số. | - Trẻ quan sát đối chiếu, thực hiện thao tác chạm màn hình chính xác, hào hứng. |
+| 2 - 3 phút | 3. Kết thúc & Giáo dục nhẹ nhàng:<br>- Cô và AI tuyên dương cả lớp, nhắc trẻ bảo vệ mắt. | - Trẻ chớp mắt thư giãn và chuyển hoạt động. |"""
+    elif "1 Cột" in disp_fmt:
+        body_sec = f"""Hoạt động 1: Mở đầu - Khơi gợi hứng thú với Trợ lý AI (3 - 5 phút)
+- Cô bật màn hình tương tác giới thiệu nhân vật hoạt hình AI chào đón cả lớp, đặt câu đố vui dẫn dắt trẻ khám phá '{topic}'.
+Hoạt động 2: Trọng tâm - Khám phá Đa phương tiện & Tương tác số (20 - 25 phút)
+- Bước 1: Trẻ trải nghiệm vật thật kết hợp quan sát video 3D trên tivi.
+- Bước 2: Mời đại diện các nhóm lên chạm màn hình tương tác kéo thả, phân loại đúng - sai.
+- Bước 3: Tổ chức trò chơi số hóa theo đội thi đua giải mã ô chữ.
+Hoạt động 3: Kết thúc & Giáo dục nhẹ nhàng (2 - 3 phút)
+- Cô và nhân vật AI tuyên dương cả lớp, nhắc trẻ bảo vệ đôi mắt khi xem tivi ở nhà."""
+    else:
+        body_sec = f"""| Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
+| --- | --- | --- | --- |
+| 3 - 5 phút | 1. Mở đầu - Khơi gợi hứng thú với Trợ lý AI:<br>- Cô bật màn hình tương tác giới thiệu nhân vật hoạt hình AI chào đón cả lớp.<br>- Nhân vật AI đặt câu đố vui dẫn dắt trẻ khám phá '{topic}'. | - Trẻ thích thú vẫy tay chào nhân vật AI.<br>- Trẻ sôi nổi đoán câu đố và gọi tên bài học. | - Khen ngợi trẻ phản xạ nhanh, hỗ trợ trẻ nhút nhát mạnh dạn giơ tay. |
+| 20 - 25 phút | 2. Trọng tâm - Khám phá Đa phương tiện & Tương tác số:<br>- Bước 1: Trẻ trải nghiệm vật thật kết hợp quan sát video 3D trên tivi.<br>- Bước 2: Mời đại diện các nhóm lên chạm màn hình tương tác kéo thả, phân loại đúng - sai.<br>- Bước 3: Tổ chức trò chơi số hóa theo đội thi đua giải mã ô chữ. | - Trẻ sờ, ngửi vật thật và đối chiếu với mô hình 3D trên màn hình.<br>- Trẻ thực hiện thao tác chạm màn hình chính xác, tự tin.<br>- Các đội thi đua hào hứng. | - Hướng dẫn trẻ thao tác chạm nhẹ nhàng vào màn hình.<br>- Nhắc trẻ giữ tư thế ngồi thẳng, không đứng quá sát tivi. |
+| 2 - 3 phút | 3. Kết thúc & Giáo dục nhẹ nhàng:<br>- Cô và nhân vật AI tuyên dương cả lớp, nhắc trẻ bảo vệ đôi mắt khi xem tivi ở nhà. | - Trẻ cùng cô tập động tác chớp mắt thư giãn và hát bài hát kết thúc. | - Quan sát đảm bảo trẻ thoải mái, vui vẻ khi chuyển hoạt động. |"""
 
     raw_plan = f"""GIÁO ÁN TÍCH HỢP NĂNG LỰC SỐ & CÔNG NGHỆ THÔNG MINH
 Trường: {school} | Lớp: {class_name} | Người soạn: {teacher}
@@ -842,11 +1085,7 @@ II. CHUẨN BỊ
 3. Không gian tổ chức: Phòng học thoáng mát, màn hình ngang tầm mắt trẻ, khoảng cách tối thiểu 2m.
 
 III. TIẾN TRÌNH HOẠT ĐỘNG
-| Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
-| --- | --- | --- | --- |
-| 3 - 5 phút | 1. Mở đầu - Khơi gợi hứng thú với Trợ lý AI:<br>- Cô bật màn hình tương tác giới thiệu nhân vật hoạt hình AI chào đón cả lớp.<br>- Nhân vật AI đặt câu đố vui dẫn dắt trẻ khám phá '{topic}'. | - Trẻ thích thú vẫy tay chào nhân vật AI.<br>- Trẻ sôi nổi đoán câu đố và gọi tên bài học. | - Khen ngợi trẻ phản xạ nhanh, hỗ trợ trẻ nhút nhát mạnh dạn giơ tay. |
-| 20 - 25 phút | 2. Trọng tâm - Khám phá Đa phương tiện & Tương tác số:<br>- Bước 1: Trẻ trải nghiệm vật thật kết hợp quan sát video 3D trên tivi.<br>- Bước 2: Mời đại diện các nhóm lên chạm màn hình tương tác kéo thả, phân loại đúng - sai.<br>- Bước 3: Tổ chức trò chơi số hóa theo đội thi đua giải mã ô chữ. | - Trẻ sờ, ngửi vật thật và đối chiếu với mô hình 3D trên màn hình.<br>- Trẻ thực hiện thao tác chạm màn hình chính xác, tự tin.<br>- Các đội thi đua hào hứng. | - Hướng dẫn trẻ thao tác chạm nhẹ nhàng vào màn hình.<br>- Nhắc trẻ giữ tư thế ngồi thẳng, không đứng quá sát tivi. |
-| 2 - 3 phút | 3. Kết thúc & Giáo dục nhẹ nhàng:<br>- Cô và nhân vật AI tuyên dương cả lớp, nhắc trẻ bảo vệ đôi mắt khi xem tivi ở nhà. | - Trẻ cùng cô tập động tác chớp mắt thư giãn và hát bài hát kết thúc. | - Quan sát đảm bảo trẻ thoải mái, vui vẻ khi chuyển hoạt động. |
+{body_sec}
 
 IV. ĐÁNH GIÁ CUỐI NGÀY
 - Tình trạng sức khỏe: Trẻ khỏe mạnh, giữ đúng tư thế ngồi và khoảng cách an toàn cho mắt suốt tiết học.
@@ -855,9 +1094,9 @@ IV. ĐÁNH GIÁ CUỐI NGÀY
     return clean_markdown_text(raw_plan)
 
 def generate_instant_advanced_tool(tool_type: str, info: dict) -> str:
-    topic = info.get("topic", "Đề tài mầm non")
+    topic = info.get("topic", "Đề tài mầm non") or "Đề tài mầm non"
     age = info.get("age", "4-5 tuổi")
-    theme = info.get("theme", "Chủ đề quanh bé")
+    theme = info.get("theme", "Chủ đề năm học")
 
     if tool_type == "quick_script":
         return clean_markdown_text(f"""KỊCH BẢN DẠY NHANH (LỜI DẪN & PHÂN BỔ THỜI GIAN)
@@ -865,11 +1104,11 @@ def generate_instant_advanced_tool(tool_type: str, info: dict) -> str:
 
 | Thời gian | Nội dung hoạt động | Lời dẫn & Câu hỏi cốt lõi của cô |
 | --- | --- | --- |
-| 00:00 - 04:00 (4 phút) | 1. Ổn định & Gây hứng thú | - Đọc vè tập trung: "Xúm xít, xúm xít! Bên cô, bên cô!"<br>- Lời dẫn: "Hôm nay cô mang đến một bí mật từ thế giới {theme}. Đố các bé biết là gì?" |
-| 04:00 - 14:00 (10 phút) | 2. Khám phá trọng tâm | - Cho trẻ quan sát vật thật, video AI về '{topic}'.<br>- 3 Câu hỏi đinh: (1) Con thấy có đặc điểm gì? (2) Nó có ích lợi gì? (3) Điều gì xảy ra nếu thiếu nó? |
-| 14:00 - 22:00 (8 phút) | 3. Thực hành trải nghiệm | - Chia nhóm 4 trẻ thực hành trực tiếp trên khay đồ dùng.<br>- Cô bao quát gợi mở, hỗ trợ trẻ thao tác chậm. |
-| 22:00 - 28:00 (6 phút) | 4. Trò chơi củng cố | - Trò chơi "Ai Nhanh Trí Hơn": 2 đội thi đua bật qua vòng chọn đúng thẻ hình về '{topic}'. |
-| 28:00 - 30:00 (2 phút) | 5. Kết thúc & Chuyển tiếp | - Tuyên dương cả lớp, giáo dục kỹ năng sống và hướng dẫn thu dọn đồ dùng. |""")
+| 00:00 - 04:00 (4 phút) | 1. Ổn định & Gây hứng thú | - Đọc vè tập trung: "Xúm xít, xúm xít! Bên cô, bên cô!"<br>- Lời dẫn: "Hôm nay cô con mình cùng đến với hoạt động '{topic}' trong chủ đề {theme} nhé!" |
+| 04:00 - 14:00 (10 phút) | 2. Trọng tâm bài dạy | - Cô hướng dẫn / làm mẫu / đàm thoại trọng tâm '{topic}'.<br>- 3 Câu hỏi cốt lõi giúp trẻ khắc sâu kiến thức và kỹ năng bài học. |
+| 14:00 - 22:00 (8 phút) | 3. Luyện tập / Thực hành | - Tổ chức cho trẻ thực hành theo cả lớp, tổ, nhóm và cá nhân.<br>- Cô bao quát gợi mở, sửa sai kịp thời. |
+| 22:00 - 28:00 (6 phút) | 4. Trò chơi củng cố / Nhận xét | - Trò chơi củng cố kiến thức hoặc trưng bày nhận xét sản phẩm '{topic}'. |
+| 28:00 - 30:00 (2 phút) | 5. Kết thúc & Chuyển tiếp | - Tuyên dương cả lớp, giáo dục kỹ năng và hướng dẫn thu dọn đồ dùng. |""")
 
     elif tool_type == "video_ai":
         return clean_markdown_text(f"""KỊCH BẢN VIDEO AI MINH HỌA TIẾT DẠY
@@ -877,20 +1116,19 @@ def generate_instant_advanced_tool(tool_type: str, info: dict) -> str:
 
 | Cảnh | Thời lượng | Hình ảnh minh họa | Lời thoại & Âm thanh | Prompt tiếng Anh (Tạo ảnh/video 3D) |
 | --- | --- | --- | --- | --- |
-| Cảnh 1 | 5 giây | Khung cảnh lớp học mầm non Việt Nam rực rỡ nắng mai, cô giáo dịu dàng mỉm cười chào các bé bên biểu tượng '{topic}'. | - Lời thoại: "Chào mừng các bé yêu đến với hành trình khám phá điều kỳ diệu về {topic} hôm nay!"<br>- Âm thanh: Nhạc nền vui tươi, tiếng chuông leng keng. | Cute 3D Pixar style illustration of a friendly Vietnamese kindergarten teacher smiling warmly in a bright classroom with {topic}, cheerful Vietnamese preschoolers, morning sunlight --ar 16:9 |
-| Cảnh 2 | 5 giây | Cận cảnh chi tiết sinh động của '{topic}' xuất hiện lấp lánh ở trung tâm màn hình với màu sắc tươi sáng, rõ nét. | - Lời thoại: "Các con hãy mở to đôi mắt xinh xem điều gì đang xuất hiện trước mắt chúng mình nào!"<br>- Âm thanh: Hiệu ứng âm thanh phép thuật lung linh. | Cute 3D educational animation close-up of {topic} glowing softly with vibrant colors, clean bright background, child-friendly 3D render style --ar 16:9 |
-| Cảnh 3 | 5 giây | Một em bé mầm non Việt Nam 4-5 tuổi mặc đồng phục dễ thương đang chăm chú quan sát và chỉ tay khám phá '{topic}'. | - Lời thoại: "Ồ! Thật là thú vị phải không nào? Chúng mình cùng tìm hiểu từng đặc điểm nhé!"<br>- Âm thanh: Nhạc dạo vui nhộn, tiết tấu vừa phải. | Cute 3D style, a smiling 4-year-old Vietnamese child in neat preschool uniform pointing curiously at {topic}, warm classroom setting, Pixar style --ar 16:9 |
-| Cảnh 4 | 5 giây | Các bạn nhỏ cùng nhau thực hành, chia sẻ và vui vẻ hợp tác trải nghiệm '{topic}' trên bàn học. | - Lời thoại: "Khi chúng mình cùng nhau khám phá và chia sẻ, mọi điều đều trở nên thật dễ dàng và vui vẻ!"<br>- Âm thanh: Tiếng cười nói trong trẻo, nhạc nền ấm áp. | Cute 3D illustration of happy Vietnamese kindergarten children working together at a colorful wooden table exploring {topic}, teamwork, warm lighting --ar 16:9 |
+| Cảnh 1 | 5 giây | Khung cảnh lớp học mầm non Việt Nam rực rỡ nắng mai, cô giáo dịu dàng mỉm cười chào các bé bên biểu tượng '{topic}'. | - Lời thoại: "Chào mừng các bé yêu đến với hoạt động {topic} hôm nay!"<br>- Âm thanh: Nhạc nền vui tươi, tiếng chuông leng keng. | Cute 3D Pixar style illustration of a friendly Vietnamese kindergarten teacher smiling warmly in a bright classroom with {topic}, cheerful Vietnamese preschoolers, morning sunlight --ar 16:9 |
+| Cảnh 2 | 5 giây | Cận cảnh chi tiết sinh động của '{topic}' xuất hiện lấp lánh ở trung tâm màn hình với màu sắc tươi sáng, rõ nét. | - Lời thoại: "Các con hãy mở to đôi mắt xinh xem điều gì đang xuất hiện trước mắt chúng mình nào!"<br>- Âm thanh: Hiệu ứng âm thanh lung linh. | Cute 3D educational animation close-up of {topic} glowing softly with vibrant colors, clean bright background, child-friendly 3D render style --ar 16:9 |
+| Cảnh 3 | 5 giây | Một em bé mầm non Việt Nam mặc đồng phục dễ thương đang chăm chú quan sát và trải nghiệm '{topic}'. | - Lời thoại: "Ồ! Thật là thú vị phải không nào? Chúng mình cùng thực hiện thật khéo nhé!"<br>- Âm thanh: Nhạc dạo vui nhộn, tiết tấu vừa phải. | Cute 3D style, a smiling Vietnamese preschool child in neat uniform engaged in {topic}, warm classroom setting, Pixar style --ar 16:9 |
+| Cảnh 4 | 5 giây | Các bạn nhỏ cùng nhau thực hành, chia sẻ và vui vẻ hợp tác trải nghiệm '{topic}' trong lớp học. | - Lời thoại: "Khi chúng mình cùng nhau cố gắng và chia sẻ, mọi điều đều trở nên thật tuyệt vời!"<br>- Âm thanh: Tiếng cười nói trong trẻo, nhạc nền ấm áp. | Cute 3D illustration of happy Vietnamese kindergarten children working together happily in {topic}, teamwork, warm lighting --ar 16:9 |
 | Cảnh 5 | 5 giây | Cảnh tổng kết rực rỡ với pháo giấy, ngôi sao lấp lánh chúc mừng các bé hoàn thành bài học '{topic}'. | - Lời thoại: "Hoan hô các bé thật giỏi! Hẹn gặp lại các con trong những bài học tiếp theo nhé!"<br>- Âm thanh: Nhạc kết thúc vui tươi, tiếng vỗ tay rộn rã. | Cute 3D celebration scene with colorful confetti, golden stars, and smiling Vietnamese preschoolers cheering happily around {topic}, joyful atmosphere --ar 16:9 |
 
 VII. QUY TRÌNH 5 BƯỚC DỰNG VIDEO AI & DANH SÁCH TÀI NGUYÊN
 1. Danh sách tài nguyên đề xuất:
-- Công cụ tạo ảnh AI: Midjourney / Canva Magic Media / Google ImageFX (Dùng để tạo các bức ảnh tĩnh theo Prompt).
-- Công cụ tạo chuyển động (Image-to-Video AI): Runway Gen-3 / Kling AI / Hailuo AI (Biến ảnh tĩnh thành video chuyển động 5 giây).
-- Công cụ lồng tiếng & Âm thanh AI: CapCut (Giọng đọc AI trẻ em/cô giáo tiếng Việt) / ElevenLabs.
-- Phần mềm dựng hoàn thiện: CapCut PC hoặc CapCut Mobile.
+- Công cụ tạo ảnh AI: Midjourney / Canva Magic Media / Google ImageFX.
+- Công cụ tạo chuyển động (Image-to-Video AI): Runway Gen-3 / Kling AI / Hailuo AI.
+- Công cụ lồng tiếng & Âm thanh AI: CapCut / ElevenLabs.
 2. Quy trình 5 bước dựng video AI cho giáo viên mầm non:
-- Bước 1: Lập kịch bản & Phân cảnh (Storyboarding) chia nhỏ thành 5 cảnh ngắn 5 giây để giữ sự tập trung của trẻ.
+- Bước 1: Lập kịch bản & Phân cảnh chia nhỏ thành 5 cảnh ngắn 5 giây.
 - Bước 2: Tạo hình ảnh đồng bộ nhân vật bằng các câu Prompt tiếng Anh ở bảng trên với tỷ lệ 16:9.
 - Bước 3: Tải ảnh lên công cụ Image-to-Video để tạo chuyển động mượt mà.
 - Bước 4: Lồng tiếng lời thoại tiếng Việt truyền cảm và chèn nhạc nền vui tươi.
@@ -903,87 +1141,61 @@ Họ và tên bé: .................................................... Lớp: .
 
 BÀI TẬP 1: BÉ TINH MẮT QUAN SÁT & TÔ MÀU
 - Yêu cầu: Bé hãy quan sát hình vẽ trung tâm về '{topic}', dùng bút sáp màu tô thật đẹp, đều màu và không lem ra ngoài đường viền nhé!
-- Gợi ý hình minh họa trên phiếu: Khung tranh nét mảnh rõ ràng mô tả '{topic}' kích thước lớn ở đầu trang.
 
 BÀI TẬP 2: BÉ NỐI ĐÚNG CẶP ĐÔI TƯƠNG ỨNG
-- Yêu cầu: Bé hãy dùng bút chì nối hình ảnh ở cột bên trái với đồ dùng / lợi ích tương ứng ở cột bên phải sao cho thật chính xác.
-- Gợi ý bố cục: 3 cặp hình ảnh trực quan sinh động có chấm tròn nối ở giữa.
+- Yêu cầu: Bé hãy dùng bút chì nối hình ảnh ở cột bên trái với đồ dùng / hành động tương ứng ở cột bên phải sao cho thật chính xác.
 
 BÀI TẬP 3: BÉ ĐẾM SỐ LƯỢNG & KHOANH TRÒN
 - Yêu cầu: Bé hãy đếm xem trong mỗi ô có bao nhiêu biểu tượng liên quan đến '{topic}', sau đó khoanh tròn vào chữ số đúng bên dưới mỗi ô.
-- Gợi ý bố cục: 3 ô hình với số lượng khác nhau (phù hợp chuẩn nhận thức lứa tuổi {age}).
 
 BÀI TẬP 4: GÓC SÁNG TẠO CỦA BÉ NGOAN
-- Yêu cầu: Bé hãy vẽ thêm những chi tiết mà bé yêu thích xung quanh '{topic}' và kể cho cô giáo, bố mẹ nghe về bức tranh của con nhé!
-- Đánh giá của cô giáo: [ ] Hoàn thành xuất sắc   [ ] Hoàn thành tốt   [ ] Cần cố gắng hơn""")
+- Yêu cầu: Bé hãy vẽ thêm những chi tiết mà bé yêu thích xung quanh '{topic}' và kể cho cô giáo, bố mẹ nghe về bức tranh của con nhé!""")
 
     elif tool_type == "pptx_game":
         return clean_markdown_text(f"""TRÒ CHƠI POWERPOINT TƯƠNG TÁC: AI NHANH TRÍ HƠN
 Đề tài: {topic} | Lứa tuổi: {age}
 
 SLIDE 1: TRANG BÌA TRÒ CHƠI
-- Tiêu đề: TRÒ CHƠI TƯƠNG TÁC - KHÁM PHÁ {topic.upper()}
-- Lời dẫn của cô: "Chào mừng các đội chơi đến với gameshow Ai Nhanh Trí Hơn! Các đội hãy lắng nghe câu hỏi và giơ thẻ đáp án thật nhanh nhé!"
+- Tiêu đề: TRÒ CHƠI TƯƠNG TÁC - {topic.upper()}
+- Lời dẫn của cô: "Chào mừng các đội chơi đến với gameshow Ai Nhanh Trí Hơn!"
 
 SLIDE 2: CÂU 1 - KHỞI ĐỘNG NHANH MẮT
-- Câu hỏi: Các bé hãy quan sát và cho cô biết đâu là hình ảnh đúng về '{topic}'?
-- A. Hình ảnh minh họa đúng về {topic}
-- B. Hình ảnh đồ vật không liên quan
-- C. Hình ảnh trống
-- Đáp án đúng: A. Hình ảnh minh họa đúng về {topic}
+- Câu hỏi: Hôm nay cô con mình cùng tham gia hoạt động gì?
+- A. {topic}
+- B. Đi ngủ
+- C. Xem phim hoạt hình
+- Đáp án đúng: A. {topic}
 - Hiệu ứng: Tiếng vỗ tay hoan hô + Ngôi sao lấp lánh xuất hiện.
 
-SLIDE 3: CÂU 2 - ĐẶC ĐIỂM NỔI BẬT
-- Câu hỏi: Đặc điểm nào sau đây đúng nhất khi nói về '{topic}'?
-- A. Có màu sắc, hình dáng đặc trưng như cô và các con vừa khám phá
-- B. Không có hình dạng gì cả
-- C. Chỉ xuất hiện vào ban đêm
-- Đáp án đúng: A. Có màu sắc, hình dáng đặc trưng như cô và các con vừa khám phá
-- Hiệu ứng: Âm thanh "Ting ting" vui nhộn.
-
-SLIDE 4: CÂU 3 - THỬ THÁCH TƯ DUY
-- Câu hỏi: Khi tham gia hoạt động thực hành về '{topic}', chúng mình cần làm gì?
-- A. Giữ gìn đồ dùng gọn gàng, đoàn kết chia sẻ cùng bạn
-- B. Tranh giành đồ chơi với bạn
-- C. Vứt đồ dùng bừa bãi
-- Đáp án đúng: A. Giữ gìn đồ dùng gọn gàng, đoàn kết chia sẻ cùng bạn
-- Hiệu ứng: Pháo giấy chúc mừng.
-
-SLIDE 5: CÂU 4 - VỀ ĐÍCH CHIẾN THẮNG
-- Câu hỏi: Qua bài học '{topic}' hôm nay, con cảm thấy như thế nào?
-- A. Rất vui vẻ, hào hứng và học được nhiều điều bổ ích
-- B. Buồn ngủ
-- C. Không thích tham gia
-- Đáp án đúng: A. Rất vui vẻ, hào hứng và học được nhiều điều bổ ích
-- Hiệu ứng: Nhạc chiến thắng rộn ràng, tặng cúp bé ngoan.""")
+SLIDE 3: CÂU 2 - GHI NHỚ TÀI TÌNH
+- Câu hỏi: Khi tham gia hoạt động '{topic}', chúng mình cần làm gì để học thật giỏi?
+- A. Chú ý lắng nghe cô hướng dẫn và thực hiện đúng yêu cầu
+- B. Nói chuyện riêng trong giờ học
+- C. Không hợp tác cùng bạn
+- Đáp án đúng: A. Chú ý lắng nghe cô hướng dẫn và thực hiện đúng yêu cầu
+- Hiệu ứng: Âm thanh "Ting ting" vui nhộn.""")
 
     else:
         return clean_markdown_text(f"""BỘ PROMPT SINH HÌNH ẢNH MINH HỌA ĐỒNG BỘ TIẾT DẠY
 ĐỀ TÀI: {topic.upper()} | ĐỘ TUỔI: {age}
 
 1. Ảnh 1 - Trang bìa Slide mở đầu tiết học:
-- Mục đích: Làm hình nền chính giới thiệu tên bài học thu hút sự chú ý của trẻ ngay từ phút đầu.
-- Prompt tiếng Anh: Cute 3D Pixar style illustration of a bright Vietnamese preschool classroom with a cheerful Vietnamese teacher and happy 4-year-old children welcoming the lesson about {topic}, colorful banners, warm sunlight, vibrant child-friendly colors --ar 16:9
+- Prompt tiếng Anh: Cute 3D Pixar style illustration of a bright Vietnamese preschool classroom with a cheerful Vietnamese teacher and happy preschool children welcoming the lesson about {topic}, colorful banners, warm sunlight --ar 16:9
 
-2. Ảnh 2 - Tình huống gây hứng thú (Hộp quà / Nhân vật dẫn chuyện):
-- Mục đích: Minh họa tình huống mở đầu tạo sự tò mò cho trẻ.
-- Prompt tiếng Anh: Cute 3D cartoon style, a magical glowing gift box opening on a wooden table revealing {topic}, surrounded by sparkles and cute friendly mascot characters, soft pastel background, high detail --ar 16:9
+2. Ảnh 2 - Tình huống gây hứng thú:
+- Prompt tiếng Anh: Cute 3D cartoon style, a magical glowing gift box opening on a wooden table revealing {topic}, surrounded by sparkles, soft pastel background, high detail --ar 16:9
 
-3. Ảnh 3 - Hình ảnh trực quan kiến thức trọng tâm 1 (Cận cảnh):
-- Mục đích: Giúp trẻ quan sát rõ cấu tạo, màu sắc và đặc điểm nổi bật của '{topic}'.
-- Prompt tiếng Anh: Educational 3D illustration close-up of {topic}, clear details, bright natural colors, isolated on a clean soft cream background for kindergarten visual learning, ultra sharp --ar 4:3
+3. Ảnh 3 - Hình ảnh trực quan kiến thức trọng tâm 1:
+- Prompt tiếng Anh: Educational 3D illustration close-up of {topic}, clear details, bright natural colors, isolated on a clean soft cream background for kindergarten visual learning --ar 4:3
 
-4. Ảnh 4 - Hình ảnh trực quan kiến thức trọng tâm 2 (Ứng dụng thực tế):
-- Mục đích: Minh họa lợi ích, ý nghĩa của '{topic}' trong cuộc sống hằng ngày của bé.
-- Prompt tiếng Anh: Cute 3D children's book illustration showing Vietnamese preschoolers interacting happily with {topic} in daily life, sunny garden and schoolyard background, warm joyful atmosphere --ar 16:9
+4. Ảnh 4 - Hình ảnh trực quan kiến thức trọng tâm 2:
+- Prompt tiếng Anh: Cute 3D children's book illustration showing Vietnamese preschoolers practicing {topic} happily, bright school setting, warm joyful atmosphere --ar 16:9
 
-5. Ảnh 5 - Minh họa hoạt động thực hành nhóm:
-- Mục đích: Hướng dẫn trẻ tư thế ngồi và cách hợp tác thực hành theo nhóm nhỏ.
-- Prompt tiếng Anh: Cute 3D Pixar style illustration of four Vietnamese kindergarten kids sitting neatly around a small table doing hands-on craft and learning activity about {topic}, smiling and helping each other --ar 16:9
+5. Ảnh 5 - Minh họa hoạt động nhóm:
+- Prompt tiếng Anh: Cute 3D Pixar style illustration of four Vietnamese kindergarten kids working together happily in {topic}, smiling and helping each other --ar 16:9
 
-6. Ảnh 6 - Hình ảnh phần thưởng / Sticker Bé Ngoan cuối tiết:
-- Mục đích: Chiếu màn hình khen ngợi cuối giờ hoặc in làm sticker tặng trẻ.
-- Prompt tiếng Anh: Cute 3D badge sticker design with a golden trophy, smiling star, and {topic} motif, cheerful celebratory ribbons, bright pastel colors, white background --ar 1:1""")
+6. Ảnh 6 - Sticker Bé Ngoan cuối tiết:
+- Prompt tiếng Anh: Cute 3D badge sticker design with a golden trophy, smiling star, and {topic} motif, bright pastel colors, white background --ar 1:1""")
 
 def generate_instant_month_plan(info: dict) -> str:
     month = info.get("month", "Tháng 10")
@@ -1144,13 +1356,12 @@ if not st.session_state["authenticated"]:
     st.stop()
 
 st.title("🧸 Trợ Lý Ảo Toàn Năng - Giáo Viên Mầm Non")
-st.markdown("Hệ thống hỗ trợ soạn giáo án chuẩn bảng 4 cột, tích hợp năng lực số, lên kế hoạch tháng/tuần và bộ công cụ AI giảng dạy.")
+st.markdown("Hệ thống hỗ trợ soạn giáo án chuẩn (1 – 4 cột), tích hợp năng lực số, lên kế hoạch tháng/tuần và bộ công cụ AI giảng dạy.")
 
 saved_plans_count = len(get_all_saved_plans())
 
 with st.sidebar:
     st.markdown("### 📌 Danh Mục Tính Năng")
-    # Cố định danh sách lựa chọn & key="main_nav_radio" để không bao giờ bị reset về Admin khi lưu bài
     nav_options = [
         "👑 Quản Lý Khách Thuê (Admin)", 
         "📝 Soạn Giáo Án Chuẩn", 
@@ -1238,7 +1449,7 @@ if st.session_state["is_admin"] and app_mode == "👑 Quản Lý Khách Thuê (A
         st.markdown(f"- **Mã:** `{l_key}` | **Khách:** {l_name} | **Hạn:** {l_exp} | **Trạng thái:** {status_text}")
 
 # =========================================================================
-# TAB 1: SOẠN GIÁO ÁN CHUẨN
+# TAB 1: SOẠN GIÁO ÁN CHUẨN (CHỌN TÙY Ý 1 CỘT - 2 CỘT - 3 CỘT - 4 CỘT)
 # =========================================================================
 elif app_mode == "📝 Soạn Giáo Án Chuẩn":
     st.subheader("📝 Thiết Lập Thông Số Giáo Án (Chuẩn Chương Trình GDMN)")
@@ -1248,31 +1459,35 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
         school_name = st.text_input("Đơn vị / Trường", "Trường Mầm Non Phước Thạnh")
     with col2:
         class_name = st.text_input("Lớp", "Lớp Mẫu giáo Nhỡ (4-5 tuổi)")
-        theme = st.text_input("Chủ đề lớn / Nhánh", "Thế giới thực vật")
+        theme = st.text_input("Chủ đề lớn / Nhánh", "Nghề nghiệp")
 
     st.markdown("### CHẾ ĐỘ SOẠN THẢO *")
     c_mode1, c_mode2 = st.columns(2)
     with c_mode1: mode_gv = st.button("🌱 Giáo án thường\nChuẩn mực, rõ ràng theo đúng phân phối chương trình.", use_container_width=True)
     with c_mode2: mode_gioi = st.button("⭐ Thi GV Giỏi\nStorytelling, tình huống sáng tạo, câu hỏi phân tầng sâu.", use_container_width=True)
-    if "soan_mode_val" not in st.session_state: st.session_state["soan_mode_val"] = "Thi GV Giỏi"
+    if "soan_mode_val" not in st.session_state: st.session_state["soan_mode_val"] = "Giáo án thường"
     if mode_gv: st.session_state["soan_mode_val"] = "Giáo án thường"
     if mode_gioi: st.session_state["soan_mode_val"] = "Thi GV Giỏi"
     st.info(f"👉 Đang chọn chế độ soạn thảo: **{st.session_state['soan_mode_val']}**")
 
-    st.markdown("### ĐỊNH DẠNG BẢNG TIẾN TRÌNH HOẠT ĐỘNG")
-    c_fmt1, c_fmt2, c_fmt3 = st.columns(3)
+    st.markdown("### ĐỊNH DẠNG HIỂN THỊ GIÁO ÁN (1 CỘT – 2 CỘT – 3 CỘT – 4 CỘT) *")
+    c_fmt1, c_fmt2, c_fmt3, c_fmt4 = st.columns(4)
     with c_fmt1:
-        fmt_4col = st.button("📊 Bảng 4 cột chuẩn (Mẫu YouTube)\nThời gian | Cô | Trẻ | Quan sát & Hỗ trợ", use_container_width=True)
+        fmt_1col = st.button("📄 1 Cột (Toàn cảnh)\nGạch đầu dòng (-), không kẻ bảng", use_container_width=True)
     with c_fmt2:
-        fmt_3col = st.button("📋 Bảng 3 cột chuẩn\nThời gian | Hoạt động Cô | Hoạt động Trẻ", use_container_width=True)
+        fmt_2col = st.button("📑 Bảng 2 cột (Cô & Trẻ)\nHoạt động của Cô | Hoạt động Trẻ", use_container_width=True)
     with c_fmt3:
-        fmt_1col = st.button("📄 1 Cột văn bản (Toàn cảnh)\nGạch đầu dòng (-) không kẻ bảng", use_container_width=True)
+        fmt_3col = st.button("📋 Bảng 3 cột chuẩn\nThời gian | Cô | Hoạt động Trẻ", use_container_width=True)
+    with c_fmt4:
+        fmt_4col = st.button("📊 Bảng 4 cột chuẩn\nThời gian | Cô | Trẻ | Quan sát", use_container_width=True)
+
     if "display_fmt_val" not in st.session_state:
-        st.session_state["display_fmt_val"] = "Bảng 4 cột chuẩn (Mẫu YouTube)"
-    if fmt_4col: st.session_state["display_fmt_val"] = "Bảng 4 cột chuẩn (Mẫu YouTube)"
+        st.session_state["display_fmt_val"] = "Bảng 4 cột chuẩn"
+    if fmt_1col: st.session_state["display_fmt_val"] = "1 Cột (Toàn cảnh)"
+    if fmt_2col: st.session_state["display_fmt_val"] = "Bảng 2 cột (Cô & Trẻ)"
     if fmt_3col: st.session_state["display_fmt_val"] = "Bảng 3 cột chuẩn"
-    if fmt_1col: st.session_state["display_fmt_val"] = "1 Cột văn bản (Toàn cảnh)"
-    st.info(f"👉 Đang chọn định dạng: **{st.session_state['display_fmt_val']}**")
+    if fmt_4col: st.session_state["display_fmt_val"] = "Bảng 4 cột chuẩn"
+    st.info(f"👉 Đang chọn định dạng trình bày: **{st.session_state['display_fmt_val']}**")
 
     st.markdown("### 1. ĐỘ TUỔI HỌC SINH *")
     age_group = st.radio("Chọn độ tuổi", ["3-12 th", "12-18 th", "18-24 th", "24-36 tháng", "3-4 tuổi", "4-5 tuổi", "5-6 tuổi"], horizontal=True, index=5)
@@ -1303,16 +1518,23 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
             st.markdown("🎨 **PHÂN LOẠI TIẾT TẠO HÌNH (BẮT BUỘC)**")
             art_type_val = st.radio("Chọn hình thức tiết Tạo hình:", ["Tiết theo mẫu", "Tiết theo đề tài"], horizontal=True, key="art_radio_key")
 
-    st.markdown("### 5. ĐỀ TÀI BÀI DẠY CỤ THỂ * (BẮT BUỘC):")
-    topic = st.text_input("Nhập tên đề tài", "Bé khám phá hành trình lớn lên của hạt đậu")
+    blueprint_preview = get_pedagogical_blueprint(activity_type, domain, sub_category, route_type, art_type_val, age_group)
+    st.success(f"🎯 **Thể loại tiết AI đang khóa chuẩn:** `{blueprint_preview['genre_label']}` | Độ tuổi: `{age_group}` | Định dạng: `{st.session_state['display_fmt_val']}`")
 
-    st.markdown("### 6. YÊU CẦU TÍCH HỢP (TÙY CHỌN):")
+    st.markdown("### 5. ĐỀ TÀI BÀI DẠY CỤ THỂ * (BẮT BUỘC):")
+    topic = st.text_input(
+        "Nhập tên đề tài bài dạy (AI sẽ bám sát 100% tên đề tài và thể loại ở trên):",
+        value="",
+        placeholder="Ví dụ: Vẽ lọ hoa / Thơ: Em yêu nhà em / VĐCB: Bật xa 40cm / Đếm đến 5..."
+    )
+
+    st.markdown("### 6. YÊU CẦU TÍCH HỢP (TÙY CHỌN - Chỉ tích khi muốn lồng ghép):")
     col_c1, col_c2, col_c3, col_c4, col_c5 = st.columns(5)
-    with col_c1: opt0 = st.checkbox("STEAM", value=True)
-    with col_c2: opt1 = st.checkbox("Ứng dụng công nghệ AI", value=True)
+    with col_c1: opt0 = st.checkbox("STEAM", value=False)
+    with col_c2: opt1 = st.checkbox("Ứng dụng công nghệ AI", value=False)
     with col_c3: opt2 = st.checkbox("Giáo dục Cảm xúc - Xã hội (SEL)", value=True)
-    with col_c4: opt3 = st.checkbox("Bảo vệ môi trường")
-    with col_c5: opt4 = st.checkbox("Quyền trẻ em")
+    with col_c4: opt3 = st.checkbox("Bảo vệ môi trường", value=False)
+    with col_c5: opt4 = st.checkbox("Quyền trẻ em", value=False)
     extras = []
     if opt0: extras.append("STEAM")
     if opt1: extras.append("Ứng dụng công nghệ AI")
@@ -1341,125 +1563,159 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                 st.warning(f"Không đọc được nội dung file: {ex}")
 
     st.markdown("### 8. YÊU CẦU RIÊNG CỦA GIÁO VIÊN & ĐỒ DÙNG HIỆN CÓ:")
-    custom_goals = st.text_area("Mục tiêu cần đạt cụ thể (Tùy chọn - Để trống AI tự soạn chuẩn 4 phần):", placeholder="VD:\n- Trẻ nhận biết quá trình nảy mầm và lớn lên của hạt đậu.")
+    custom_goals = st.text_area("Mục tiêu cần đạt cụ thể (Tùy chọn - Để trống AI tự soạn đúng mục tiêu thể loại):", placeholder="VD:\n- Trẻ biết cầm bút bằng 3 đầu ngón tay, vẽ nét cong tròn và tô màu đều không lem ra ngoài.")
     yc_c1, yc_c2 = st.columns(2)
     with yc_c1:
-        custom_ideas = st.text_area("Mong muốn riêng của cô trong giáo án:", placeholder="Ví dụ: Muốn bài dạy có trò chơi mở đầu, câu hỏi gợi mở, hoạt động nhóm 4 trẻ, lồng ghép bài hát...", height=90)
+        custom_ideas = st.text_area("Mong muốn riêng của cô trong giáo án:", placeholder="Ví dụ: Mở đầu bằng hộp quà bí mật, lồng ghép bài hát chủ đề, trò chơi thi đua 2 đội...", height=90)
     with yc_c2:
-        existing_tools = st.text_area("Đồ dùng / Học liệu hiện có của lớp:", placeholder="Ví dụ: Thẻ hình, tranh chữ cái, sách truyện, biểu tượng phát âm, búp bê, vòng thể dục, màu sáp...", height=90)
+        existing_tools = st.text_area("Đồ dùng / Học liệu hiện có của lớp:", placeholder="Ví dụ: Tranh mẫu của cô, giấy A4, bút sáp màu, rổ đựng, giá treo tranh...", height=90)
 
-    img_style_req = st.text_input("Yêu cầu hình ảnh, biểu tượng minh họa (Nếu có):", placeholder="Ví dụ: Sách mở, thẻ chữ cái, ngôi nhà búp bê, biểu tượng phát âm, màu sắc tươi sáng, phù hợp trẻ mầm non...")
+    img_style_req = st.text_input("Yêu cầu hình ảnh, biểu tượng minh họa (Nếu có):", placeholder="Ví dụ: Tranh minh họa rõ nét, màu sắc tươi sáng, phù hợp trẻ mầm non...")
 
     plan_info_dict = {
         "school": school_name, "teacher": teacher_name, "class_name": class_name,
         "theme": theme, "domain": domain, "sub_category": sub_category, "activity_type": activity_type,
-        "route_type": route_type, "art_type": art_type_val, "topic": topic, "method": "Gemini AI", "age": age_group, "extras": extras,
+        "route_type": route_type, "art_type": art_type_val, "topic": topic.strip() or "Hoạt động học", "method": "Gemini AI", "age": age_group, "extras": extras,
         "mode": st.session_state["soan_mode_val"], "display_format": st.session_state["display_fmt_val"], 
         "custom_goals": custom_goals, "custom_ideas": custom_ideas, "existing_tools": existing_tools,
         "doc_title": "GIÁO ÁN HOẠT ĐỘNG HỌC CÓ CHỦ ĐÍCH"
     }
 
     if st.button("✨ TẠO GIÁO ÁN HOÀN CHỈNH SIÊU CHI TIẾT", type="primary", use_container_width=True):
-        with st.spinner("⚡ Đang kết nối AI biên soạn giáo án chuẩn bảng 4 cột siêu chi tiết (vui lòng đợi ~8-15 giây)..."):
-            art_prompt_part = f" - Hình thức tiết tạo hình: {art_type_val}" if art_type_val else ""
+        if not topic.strip():
+            st.error("⚠️ Cô vui lòng nhập **Tên đề tài bài dạy cụ thể** ở Mục 5 trước khi bấm tạo giáo án nhé!")
+        else:
             disp_fmt_now = st.session_state["display_fmt_val"]
+            with st.spinner(f"⚡ Đang biên soạn giáo án chuẩn thể loại '{blueprint_preview['genre_label']}' định dạng {disp_fmt_now} (vui lòng đợi ~8-15 giây)..."):
+                blueprint = get_pedagogical_blueprint(activity_type, domain, sub_category, route_type, art_type_val, age_group)
+                art_prompt_part = f" - Hình thức tiết tạo hình: {art_type_val}" if art_type_val else ""
 
-            if "4 cột" in disp_fmt_now:
-                table_instruction = """
-                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 4 CỘT CHÍNH XÁC SAU ĐÂY:
-                | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
-                | --- | --- | --- | --- |
+                if "4 cột" in disp_fmt_now:
+                    table_instruction = f"""
+                    Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 4 CỘT CHÍNH XÁC SAU ĐÂY:
+                    | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
+                    | --- | --- | --- | --- |
+                    
+                    QUY TẮC QUY TRÌNH SƯ PHẠM BẮT BUỘC PHẢI TUÂN THỦ:
+                    {blueprint['steps_guide']}
+                    
+                    QUY TẮC ĐỊNH DẠNG BẢNG 4 CỘT:
+                    - Mỗi hàng của bảng PHẢI nằm trên 1 dòng duy nhất (bắt đầu bằng | và kết thúc bằng |). Để xuống dòng bên trong từng ô của bảng, BẮT BUỘC dùng thẻ <br> (TUYỆT ĐỐI không nhấn Enter xuống dòng giữa chừng trong cùng 1 hàng bảng).
+                    - Cột 1 (Thời gian): Ghi phân bổ thời gian từng giai đoạn (ví dụ: 3 - 4 phút).
+                    - Cột 2 (Hoạt động của cô): Ghi cực kỳ chi tiết lời thoại dẫn dắt (Cô nói: "..."), câu hỏi gợi mở phân tầng (+ Đố: "...", + Hỏi: "...", + Khơi: "..."), thao tác làm mẫu/hướng dẫn chuẩn bộ môn.
+                    - Cột 3 (Dự kiến hoạt động của trẻ): Ghi rõ phản hồi, hành động và câu trả lời ngây thơ dự kiến của trẻ (- Trẻ trả lời: "...").
+                    - Cột 4 (Quan sát, Hỗ trợ & Phân hóa): Ghi rõ cách cô quan sát, hỗ trợ riêng cho trẻ nhút nhát/thao tác chậm, và nâng cao cho trẻ khá giỏi, nhắc nhở an toàn.
+                    """
+                elif "3 cột" in disp_fmt_now:
+                    table_instruction = f"""
+                    Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 3 CỘT CHÍNH XÁC SAU ĐÂY:
+                    | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+                    | --- | --- | --- |
+                    
+                    QUY TẮC QUY TRÌNH SƯ PHẠM BẮT BUỘC PHẢI TUÂN THỦ:
+                    {blueprint['steps_guide']}
+                    
+                    QUY TẮC ĐỊNH DẠNG BẢNG 3 CỘT:
+                    - Mỗi hàng của bảng PHẢI nằm trên 1 dòng duy nhất (bắt đầu bằng | và kết thúc bằng |). Để xuống dòng bên trong từng ô của bảng, BẮT BUỘC dùng thẻ <br>.
+                    - Cột 1: Thời gian. Cột 2: Chi tiết lời thoại, câu hỏi phân tầng, hành động của cô. Cột 3: Chi tiết dự kiến hoạt động và câu trả lời của trẻ.
+                    """
+                elif "2 cột" in disp_fmt_now:
+                    table_instruction = f"""
+                    Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 2 CỘT CHÍNH XÁC SAU ĐÂY:
+                    | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+                    | --- | --- |
+                    
+                    QUY TẮC QUY TRÌNH SƯ PHẠM BẮT BUỘC PHẢI TUÂN THỦ:
+                    {blueprint['steps_guide']}
+                    
+                    QUY TẮC ĐỊNH DẠNG BẢNG 2 CỘT:
+                    - Mỗi hàng của bảng PHẢI nằm trên 1 dòng duy nhất (bắt đầu bằng | và kết thúc bằng |). Để xuống dòng bên trong từng ô của bảng, BẮT BUỘC dùng thẻ <br>.
+                    - Cột 1 (Hoạt động của cô): Ghi rõ tên từng giai đoạn kèm thời gian ở đầu ô (ví dụ: 1. Ổn định tổ chức - Gây hứng thú (3 - 4 phút):<br>...), sau đó ghi cực kỳ chi tiết lời thoại dẫn dắt (Cô nói: "..."), câu hỏi gợi mở và thao tác làm mẫu/hướng dẫn chuẩn bộ môn.
+                    - Cột 2 (Dự kiến hoạt động & Phản hồi của trẻ): Ghi rõ hoạt động tương ứng và câu trả lời ngây thơ dự kiến của trẻ (- Trẻ trả lời: "...").
+                    """
+                else:
+                    table_instruction = f"""
+                    Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dạng VĂN BẢN 1 CỘT (TUYỆT ĐỐI KHÔNG DÙNG KÝ TỰ KẺ BẢNG |...|), tuân thủ nghiêm ngặt các giai đoạn sau:
+                    {blueprint['steps_guide']}
+                    - Mỗi giai đoạn mở đầu bằng dòng tiêu đề rõ ràng kèm thời gian (ví dụ: Hoạt động 1: Ổn định tổ chức, gây hứng thú (3 - 4 phút)), bên dưới dùng gạch đầu dòng (-) ghi chi tiết lời thoại của cô (Cô nói: "..."), câu hỏi phân tầng, hành động làm mẫu và phản hồi dự kiến của trẻ (Trẻ trả lời: "...").
+                    """
+
+                ref_section_prompt = ""
+                if extracted_ref_text:
+                    ref_section_prompt = f"\nTÀI LIỆU THAM KHẢO GIÁO VIÊN TẢI LÊN ({ref_mode} - Lưu ý: {ref_note}):\n{extracted_ref_text}\n"
+
+                prompt = f"""
+                Đóng vai là một Chuyên gia Giáo dục Mầm non xuất sắc của Bộ GD&ĐT Việt Nam.
+                NHIỆM VỤ CỐT LÕI: Biên soạn một GIÁO ÁN MẦM NON HOÀN CHỈNH, RẤT DÀI VÀ CỰC KỲ CHI TIẾT (1800 - 2500 từ) BÁM SÁT 100% ĐÚNG THỂ LOẠI TIẾT DẠY VÀ ĐỀ TÀI SAU ĐÂY:
+
+                THÔNG TIN KHÓA CHUẨN (TUYỆT ĐỐI KHÔNG ĐƯỢC VIẾT LỆCH SANG THỂ LOẠI KHÁC):
+                - Đề tài bài dạy: {topic.strip()}
+                - Độ tuổi học sinh: {age_group}
+                - Loại hình hoạt động: {activity_type}
+                - Lĩnh vực phát triển: {domain} | Phân loại: {sub_category} | Dạng tiết chuyên môn: {route_type}{art_prompt_part}
+                - THỂ LOẠI TIẾT BẮT BUỘC: {blueprint['genre_label']}
+                - ĐỊNH DẠNG TRÌNH BÀY BẮT BUỘC: {disp_fmt_now}
+                - Chủ đề lớn: {theme} | Trường: {school_name} | Lớp: {class_name} | Người soạn: {teacher_name}
+                - Chế độ soạn: {st.session_state['soan_mode_val']}
+                - Yêu cầu tích hợp thêm: {', '.join(extras) if extras else 'Không tích hợp thêm công nghệ/STEAM, giữ đúng bản chất sư phạm truyền thống của bộ môn'}
+                - Mục tiêu giáo viên yêu cầu thêm: {custom_goals if custom_goals else 'Tự động xây dựng chuẩn xác theo đúng thể loại tiết'}
+                - Mong muốn riêng của giáo viên: {custom_ideas if custom_ideas else 'Không'}
+                - Đồ dùng hiện có của lớp: {existing_tools if existing_tools else blueprint['prep_rules']}
+                - Yêu cầu hình ảnh/biểu tượng: {img_style_req if img_style_req else 'Rõ nét, phù hợp lứa tuổi mầm non'}
+                {ref_section_prompt}
+
+                QUY TẮC MỤC TIÊU & CHUẨN BỊ ĐẶC TRƯNG CỦA THỂ LOẠI '{blueprint['genre_label']}':
+                - Mục tiêu: {blueprint['objective_rules']}
+                - Chuẩn bị: {blueprint['prep_rules']}
+
+                CẤU TRÚC BẮT BUỘC CỦA GIÁO ÁN:
+                Dòng đầu tiên: GIÁO ÁN {activity_type.upper()}
+                Các dòng thông tin hành chính (Chủ đề:, Lĩnh vực phát triển:, Thể loại tiết: {blueprint['genre_label']}{art_prompt_part}, Tên hoạt động: {topic.strip()}, Độ tuổi: {age_group}, Thời lượng: 30 phút, Mức độ tích hợp: ...)
+
+                I. MỤC TIÊU HOẠT ĐỘNG
+                1. Kiến thức: (2-3 gạch đầu dòng cụ thể, sát đề tài '{topic.strip()}' và thể loại '{blueprint['genre_label']}')
+                2. Kỹ năng: (3 gạch đầu dòng rõ ràng kỹ năng chuyên môn của '{blueprint['genre_label']}')
+                3. Thái độ (Giáo dục Cảm xúc - Xã hội - SEL): (3 gạch đầu dòng)
+                4. Năng lực hình thành:
+                - Tư duy: ...
+                - Giao tiếp: ...
+                - Hợp tác: ...
+                - Giải quyết vấn đề: ...
+
+                II. CHUẨN BỊ
+                1. Đồ dùng của cô: (Đúng chuẩn đồ dùng của {blueprint['genre_label']} và đồ dùng hiện có)
+                2. Đồ dùng của trẻ: (Đúng chuẩn đồ dùng thực hành của trẻ trong {blueprint['genre_label']})
+                3. Môi trường & An toàn: (Bố trí đội hình phù hợp với {blueprint['genre_label']} và đảm bảo an toàn)
+
+                III. TIẾN TRÌNH HOẠT ĐỘNG
+                {table_instruction}
+
+                IV. ĐÁNH GIÁ CUỐI NGÀY
+                - Tình trạng sức khỏe: ...
+                - Trạng thái cảm xúc, thái độ: ...
+                - Kiến thức, kỹ năng: ...
+
+                Tuyệt đối KHÔNG dùng ký tự ### hay **.
+                """
+                result_text, err = generate_fast_ai_content(api_key, prompt, fallback_type="plan", fallback_data=plan_info_dict)
                 
-                QUY TẮC VIẾT BẢNG CỰC KỲ QUAN TRỌNG:
-                - Chia thành 5 hàng hoạt động nối tiếp nhau (tổng thời lượng 30 phút):
-                  1. Ổn định - Gây hứng thú (3 - 4 phút)
-                  2. Khám phá trọng tâm & Đàm thoại sâu (8 - 10 phút)
-                  3. Thực hành - Trải nghiệm theo nhóm 4 trẻ & cá nhân (10 phút) - chia rõ Bước 1, Bước 2, Bước 3
-                  4. Trò chơi vận động / Củng cố kiến thức (3 phút) - ghi rõ Luật chơi, Cách chơi
-                  5. Kết thúc - Nhận xét - Chuyển hoạt động (3 phút)
-                - Mỗi hàng của bảng PHẢI nằm trên 1 dòng duy nhất (bắt đầu bằng | và kết thúc bằng |). Để xuống dòng bên trong từng ô của bảng, BẮT BUỘC dùng thẻ <br> (TUYỆT ĐỐI không nhấn Enter xuống dòng giữa chừng trong cùng 1 hàng bảng).
-                - Trong cột 2 (Hoạt động của cô): Ghi cực kỳ chi tiết lời thoại dẫn dắt (Cô nói: "..."), hệ thống câu hỏi gợi mở phân tầng (+ Đố: "...", + Hỏi: "...", + Khơi: "..."), hành động làm mẫu của cô.
-                - Trong cột 3 (Dự kiến hoạt động của trẻ): Ghi rõ phản hồi, hành động và câu trả lời ngây thơ dự kiến của trẻ (- Trẻ trả lời: "...").
-                - Trong cột 4 (Quan sát, Hỗ trợ & Phân hóa): Ghi rõ cách cô quan sát, hỗ trợ riêng cho trẻ nhút nhát/thao tác chậm, và mở rộng nâng cao cho trẻ khá giỏi, nhắc nhở an toàn.
-                """
-            elif "3 cột" in disp_fmt_now:
-                table_instruction = """
-                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 3 CỘT:
-                | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
-                | --- | --- | --- |
-                - Chia thành 5 hoạt động chi tiết; mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng bên trong ô.
-                """
-            else:
-                table_instruction = """
-                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: Trình bày văn bản 1 cột theo từng Hoạt động 1, Hoạt động 2 (chia Bước 1, Bước 2, Bước 3), Hoạt động 3; ghi rõ lời thoại Cô nói và Trẻ trả lời.
-                """
+                if err:
+                    st.warning(f"⚠️ **Thông báo:** {err}\n\n👉 Đang sử dụng kịch bản chuẩn thể loại '{blueprint['genre_label']}' ({disp_fmt_now}) bên dưới.")
+                else:
+                    st.success(f"🎉 Đã hoàn thành giáo án chuẩn thể loại '{blueprint['genre_label']}' định dạng **{disp_fmt_now}**! Mời cô xem bên dưới:")
 
-            ref_section_prompt = ""
-            if extracted_ref_text:
-                ref_section_prompt = f"\nTÀI LIỆU THAM KHẢO GIÁO VIÊN TẢI LÊN ({ref_mode} - Lưu ý: {ref_note}):\n{extracted_ref_text}\n"
-
-            prompt = f"""
-            Đóng vai là một Chuyên gia Giáo dục Mầm non xuất sắc của Bộ GD&ĐT Việt Nam, hãy biên soạn một GIÁO ÁN HOẠT ĐỘNG HỌC CÓ CHỦ ĐÍCH HOÀN CHỈNH, RẤT DÀI, RÕ RÀNG VÀ CỰC KỲ CHI TIẾT (từ 1800 - 2500 từ):
-            - Trường: {school_name} | Lớp: {class_name} | Người soạn: {teacher_name}
-            - Chủ đề: {theme}
-            - Lĩnh vực phát triển: {domain} ({sub_category} - {route_type})
-            - Tên hoạt động: {topic}{art_prompt_part}
-            - Độ tuổi: {age_group} | Loại hoạt động: {activity_type}
-            - Chế độ soạn: {st.session_state['soan_mode_val']}
-            - Mức độ tích hợp: {', '.join(extras) if extras else 'Cơ bản'}
-            - Mục tiêu giáo viên yêu cầu: {custom_goals if custom_goals else 'Tự động tạo đầy đủ 4 mục chi tiết'}
-            - Mong muốn riêng của giáo viên: {custom_ideas if custom_ideas else 'Không'}
-            - Đồ dùng hiện có của lớp: {existing_tools if existing_tools else 'Đồ dùng mầm non tiêu chuẩn'}
-            - Yêu cầu hình ảnh/biểu tượng: {img_style_req if img_style_req else 'Sinh động, tươi sáng, phù hợp trẻ mầm non'}
-            {ref_section_prompt}
-
-            CẤU TRÚC BẮT BUỘC CỦA GIÁO ÁN:
-            Dòng đầu tiên: GIÁO ÁN HOẠT ĐỘNG HỌC CÓ CHỦ ĐÍCH
-            Các dòng thông tin hành chính (Chủ đề:, Lĩnh vực phát triển:, Tên hoạt động:, Độ tuổi:, Thời lượng: 30 phút, Hình thức tổ chức: Cả lớp, nhóm 4 trẻ, cá nhân, Mức độ tích hợp: ...)
-
-            I. MỤC TIÊU HOẠT ĐỘNG
-            1. Kiến thức: (2-3 gạch đầu dòng cụ thể, sát đề tài)
-            2. Kỹ năng: (3 gạch đầu dòng rõ ràng thao tác rèn luyện)
-            3. Thái độ (Giáo dục Cảm xúc - Xã hội - SEL): (3 gạch đầu dòng)
-            4. Năng lực hình thành:
-            - Tư duy: ...
-            - Giao tiếp: ...
-            - Hợp tác: ...
-            - Giải quyết vấn đề: ...
-
-            II. CHUẨN BỊ
-            1. Đồ dùng của cô: (Nêu rõ video AI/hình ảnh minh họa, nhạc, thẻ quy trình, vật thật, đồ dùng hiện có)
-            2. Đồ dùng của trẻ (Chia theo nhóm 4 trẻ và cá nhân): (Nêu cụ thể số lượng cho nhóm 4 trẻ và từng cá nhân)
-            3. Môi trường & An toàn: (Bố trí lớp học và lưu ý an toàn cho trẻ)
-
-            III. TIẾN TRÌNH HOẠT ĐỘNG
-            {table_instruction}
-
-            IV. ĐÁNH GIÁ CUỐI NGÀY
-            - Tình trạng sức khỏe: ...
-            - Trạng thái cảm xúc, thái độ: ...
-            - Kiến thức, kỹ năng: ...
-
-            Tuyệt đối KHÔNG dùng ký tự ### hay **.
-            """
-            result_text, err = generate_fast_ai_content(api_key, prompt, fallback_type="plan", fallback_data=plan_info_dict)
-            
-            if err:
-                st.warning(f"⚠️ **Thông báo:** {err}\n\n👉 Đang sử dụng kịch bản chuẩn bảng 4 cột đầy đủ bên dưới.")
-            else:
-                st.success("🎉 Đã hoàn thành giáo án chuẩn bảng 4 cột siêu chi tiết! Mời cô xem bên dưới:")
-
-            st.session_state["generated_plan_text"] = result_text
-            st.session_state["plan_info"] = plan_info_dict
-            save_plan_to_db(topic, result_text)
+                st.session_state["generated_plan_text"] = result_text
+                st.session_state["plan_info"] = plan_info_dict
+                save_plan_to_db(f"[{blueprint['genre_label']}] {topic.strip()}", result_text)
 
     # =====================================================================
     # BỘ CÔNG CỤ NÂNG CAO (5 TÍNH NĂNG ĐỒNG BỘ TIẾT DẠY)
     # =====================================================================
+    active_topic_label = topic.strip() if topic.strip() else "Đề tài đang chọn"
     st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown("#### ✨ Bộ công cụ nâng cao (Hỗ trợ giảng dạy & Học liệu AI)")
-        st.caption(f"Tự động đồng bộ theo đề tài hiện tại: **{topic}** ({age_group})")
+        st.caption(f"Tự động đồng bộ theo đề tài hiện tại: **{active_topic_label}** | Thể loại: **{blueprint_preview['genre_label']}** ({age_group})")
         
         adv_c1, adv_c2, adv_c3, adv_c4, adv_c5 = st.columns(5)
         with adv_c1:
@@ -1481,21 +1737,22 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
         elif btn_adv_5: selected_adv_tool = "image_prompts"
 
         if selected_adv_tool:
+            cur_topic_for_adv = topic.strip() or "Hoạt động mầm non"
             base_context = st.session_state.get("generated_plan_text", "")[:1400]
             with st.spinner("⚡ Đang khởi tạo học liệu nâng cao đồng bộ với bài dạy..."):
                 if selected_adv_tool == "quick_script":
-                    adv_title = f"Kịch bản dạy nhanh: {topic}"
+                    adv_title = f"Kịch bản dạy nhanh: {cur_topic_for_adv}"
                     adv_prompt = f"""
-                    Dựa trên đề tài mầm non '{topic}' (Độ tuổi: {age_group}, Chủ đề: {theme}, Lĩnh vực: {domain}), hãy viết một KỊCH BẢN DẠY NHANH (Phao cầm tay lên lớp) trình bày dạng BẢNG MARKDOWN 3 CỘT:
+                    Dựa trên đề tài mầm non '{cur_topic_for_adv}' (Thể loại: {blueprint_preview['genre_label']}, Độ tuổi: {age_group}, Chủ đề: {theme}), hãy viết một KỊCH BẢN DẠY NHANH (Phao cầm tay lên lớp) trình bày dạng BẢNG MARKDOWN 3 CỘT:
                     | Thời gian | Nội dung hoạt động | Lời dẫn & Câu hỏi cốt lõi của cô |
                     | --- | --- | --- |
-                    - Phân bổ thời gian từng phút (00:00 - 30:00) cho 5 bước hoạt động; dùng thẻ <br> để xuống dòng bên trong ô bảng, mỗi hàng nằm trên 1 dòng.
+                    - Tuân thủ đúng quy trình của thể loại '{blueprint_preview['genre_label']}', phân bổ thời gian từng phút (00:00 - 30:00); dùng thẻ <br> để xuống dòng bên trong ô bảng, mỗi hàng nằm trên 1 dòng.
                     Tuyệt đối không dùng dấu ### hay **.
                     """
                 elif selected_adv_tool == "video_ai":
-                    adv_title = f"Kịch bản video AI: {topic}"
+                    adv_title = f"Kịch bản video AI: {cur_topic_for_adv}"
                     adv_prompt = f"""
-                    Hãy viết một KỊCH BẢN VIDEO AI MINH HỌA TIẾT DẠY MẦM NON trình bày dạng BẢNG MARKDOWN 5 CỘT cho đề tài '{topic}' (Độ tuổi: {age_group}, Chủ đề: {theme}):
+                    Hãy viết một KỊCH BẢN VIDEO AI MINH HỌA TIẾT DẠY MẦM NON trình bày dạng BẢNG MARKDOWN 5 CỘT cho đề tài '{cur_topic_for_adv}' (Thể loại: {blueprint_preview['genre_label']}, Độ tuổi: {age_group}, Chủ đề: {theme}):
                     | Cảnh | Thời lượng | Hình ảnh minh họa | Lời thoại & Âm thanh | Prompt tiếng Anh (Tạo ảnh/video 3D) |
                     | --- | --- | --- | --- | --- |
                     - Gồm 5 - 6 cảnh quay (mỗi cảnh 5 giây). Mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng trong ô.
@@ -1503,18 +1760,18 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                     Tuyệt đối không dùng dấu ### hay **.
                     """
                 elif selected_adv_tool == "worksheet":
-                    adv_title = f"Phiếu học tập: {topic}"
+                    adv_title = f"Phiếu học tập: {cur_topic_for_adv}"
                     adv_prompt = f"""
-                    Thiết kế một PHIẾU HỌC TẬP IN A4 CHO TRẺ MẦM NON lứa tuổi {age_group} về đề tài '{topic}' (Chủ đề: {theme}):
+                    Thiết kế một PHIẾU HỌC TẬP IN A4 CHO TRẺ MẦM NON lứa tuổi {age_group} về đề tài '{cur_topic_for_adv}' (Thể loại: {blueprint_preview['genre_label']}, Chủ đề: {theme}):
                     - Có phần tiêu đề (Trường, Lớp, Họ và tên bé).
-                    - Thiết kế 4 BÀI TẬP TRỰC QUAN phù hợp lứa tuổi {age_group} (Bài tập 1: Quan sát & Tô màu; Bài tập 2: Nối cặp đôi tương ứng; Bài tập 3: Đếm số lượng & Khoanh tròn; Bài tập 4: Góc vẽ sáng tạo của bé).
+                    - Thiết kế 4 BÀI TẬP TRỰC QUAN phù hợp lứa tuổi {age_group} và thể loại {blueprint_preview['genre_label']}.
                     - Mỗi bài tập nêu rõ: Yêu cầu dành cho bé, Cách cô hướng dẫn và Mô tả bố cục hình vẽ trên phiếu.
                     Tuyệt đối không dùng dấu ### hay **.
                     """
                 elif selected_adv_tool == "pptx_game":
-                    adv_title = f"Trò chơi PowerPoint: {topic}"
+                    adv_title = f"Trò chơi PowerPoint: {cur_topic_for_adv}"
                     adv_prompt = f"""
-                    Thiết kế kịch bản TRÒ CHƠI TƯƠNG TÁC POWERPOINT (5 câu hỏi trắc nghiệm) cho trẻ mầm non {age_group} về đề tài '{topic}':
+                    Thiết kế kịch bản TRÒ CHƠI TƯƠNG TÁC POWERPOINT (5 câu hỏi trắc nghiệm) cho trẻ mầm non {age_group} về đề tài '{cur_topic_for_adv}' (Thể loại: {blueprint_preview['genre_label']}):
                     - SLIDE 1: Trang bìa trò chơi (Tên trò chơi hấp dẫn, lời dẫn mở màn của cô).
                     - SLIDE 2 đến SLIDE 6 (5 câu hỏi, định dạng rõ ràng từng dòng):
                       SLIDE X: CÂU Y - [Tên thử thách]
@@ -1527,10 +1784,10 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                     Tuyệt đối không dùng dấu ### hay **.
                     """
                 else:
-                    adv_title = f"Prompt sinh hình ảnh: {topic}"
+                    adv_title = f"Prompt sinh hình ảnh: {cur_topic_for_adv}"
                     adv_prompt = f"""
-                    Tạo BỘ 6 PROMPT SINH HÌNH ẢNH MINH HỌA ĐỒNG BỘ TIẾT DẠY cho đề tài '{topic}' (Độ tuổi: {age_group}, Chủ đề: {theme}):
-                    - Đồng bộ theo tiến trình tiết dạy: (1) Ảnh bìa slide mở đầu, (2) Ảnh tình huống gây hứng thú, (3) Ảnh trực quan kiến thức 1, (4) Ảnh trực quan kiến thức 2, (5) Ảnh hoạt động thực hành nhóm, (6) Ảnh sticker phần thưởng bé ngoan.
+                    Tạo BỘ 6 PROMPT SINH HÌNH ẢNH MINH HỌA ĐỒNG BỘ TIẾT DẠY cho đề tài '{cur_topic_for_adv}' (Thể loại: {blueprint_preview['genre_label']}, Độ tuổi: {age_group}, Chủ đề: {theme}):
+                    - Đồng bộ theo tiến trình tiết dạy: (1) Ảnh bìa slide mở đầu, (2) Ảnh tình huống gây hứng thú, (3) Ảnh trực quan kiến thức 1, (4) Ảnh trực quan kiến thức 2, (5) Ảnh hoạt động thực hành, (6) Ảnh sticker phần thưởng bé ngoan.
                     - Mỗi mục ghi rõ: Mục đích sử dụng trong tiết dạy (tiếng Việt) và Prompt tiếng Anh chi tiết (phong cách hoạt hình 3D Pixar tươi sáng, nhân vật cô giáo và trẻ em mầm non Việt Nam, kèm tỷ lệ --ar 16:9 hoặc --ar 1:1).
                     Tuyệt đối không dùng dấu ### hay **.
                     """
@@ -1556,7 +1813,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
             ac1, ac2, ac3 = st.columns([1, 1, 2])
             with ac1:
                 if HAS_PPTX:
-                    pptx_file = export_pptx_game(topic, age_group, st.session_state["adv_tool_result"])
+                    pptx_file = export_pptx_game(topic.strip() or "TroChoi", age_group, st.session_state["adv_tool_result"])
                     if pptx_file and os.path.exists(pptx_file):
                         with open(pptx_file, "rb") as f_pptx:
                             st.download_button(
@@ -1571,7 +1828,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                 else:
                     st.info("💡 Thêm `python-pptx` vào `requirements.txt` để xuất trực tiếp file `.pptx`.")
             with ac2:
-                adv_docx = export_docx_from_text(st.session_state["adv_tool_result"], {"topic": topic}, font_size_pt=13, prefix_name="CongCuNangCao")
+                adv_docx = export_docx_from_text(st.session_state["adv_tool_result"], {"topic": topic.strip() or "CongCu"}, font_size_pt=13, prefix_name="CongCuNangCao")
                 with open(adv_docx, "rb") as f_adv:
                     st.download_button(
                         label="📥 Tải Word (.docx)",
@@ -1586,7 +1843,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
         else:
             ac1, ac2 = st.columns([1, 2])
             with ac1:
-                adv_docx = export_docx_from_text(st.session_state["adv_tool_result"], {"topic": topic}, font_size_pt=13, prefix_name="CongCuNangCao")
+                adv_docx = export_docx_from_text(st.session_state["adv_tool_result"], {"topic": topic.strip() or "CongCu"}, font_size_pt=13, prefix_name="CongCuNangCao")
                 with open(adv_docx, "rb") as f_adv:
                     st.download_button(
                         label="📥 Tải File Word (.docx)",
@@ -1612,7 +1869,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
         with btn_col1:
             docx_file = export_docx_from_text(st.session_state["generated_plan_text"], info, custom_template=None, font_size_pt=current_font_size)
             with open(docx_file, "rb") as file:
-                st.download_button(label="📥 Tải File Word Chuẩn Bảng (.docx)", data=file, file_name=docx_file, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_main_plan_btn")
+                st.download_button(label="📥 Tải File Word (.docx)", data=file, file_name=docx_file, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_main_plan_btn")
         with btn_col2:
             render_copy_and_print_buttons(st.session_state["generated_plan_text"], f"Giáo Án: {info['topic']}", current_font_size, "tab1_main")
 
@@ -1633,7 +1890,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                 st.rerun()
 
 # =========================================================================
-# TAB 2: TÍCH HỢP NĂNG LỰC SỐ (ĐẦY ĐỦ 4 KHỐI)
+# TAB 2: TÍCH HỢP NĂNG LỰC SỐ (ĐẦY ĐỦ 4 KHỐI + CHỌN 1-2-3-4 CỘT)
 # =========================================================================
 elif app_mode == "💻 Tích Hợp Năng Lực Số":
     head_c1, head_c2 = st.columns([3, 1])
@@ -1731,6 +1988,13 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
 
     with st.container(border=True):
         st.markdown("#### 🎯 IV. HƯỚNG TIẾP CẬN & PHƯƠNG PHÁP GIÁO DỤC")
+        dg_fmt_sel = st.radio(
+            "📐 Chọn định dạng bảng tiến trình hoạt động:",
+            ["1 Cột (Toàn cảnh)", "Bảng 2 cột (Cô & Trẻ)", "Bảng 3 cột chuẩn", "Bảng 4 cột chuẩn"],
+            index=3,
+            horizontal=True,
+            key="dg_fmt_radio"
+        )
         pp_c1, pp_c2, pp_c3 = st.columns(3)
         with pp_c1: dg_org_form = st.selectbox("Hình thức tổ chức chủ đạo", ["Cả lớp", "Theo nhóm nhỏ", "Cá nhân", "Kết hợp Cả lớp & Nhóm nhỏ"], index=0, key="in_dg_org")
         with pp_c2: dg_approach = st.selectbox("Hướng tiếp cận sư phạm", ["Tích hợp năng lực số", "Lấy trẻ làm trung tâm kết hợp AI", "Khám phá trải nghiệm đa phương tiện", "Học qua chơi (Game-based Learning)"], index=0, key="in_dg_app")
@@ -1791,12 +2055,39 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
         "space": dg_space, "space_req": dg_space_req, "org_form": dg_org_form,
         "approach": dg_approach, "proactivity": dg_proactivity, "methods": selected_methods,
         "intro_opts": selected_intro, "outro_opts": selected_outro, "extra_notes": dg_extra_notes,
+        "display_format": dg_fmt_sel,
         "doc_title": "GIÁO ÁN TÍCH HỢP NĂNG LỰC SỐ & AI"
     }
 
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
     if st.button("🚀 Soạn Giáo Án Với AI", type="primary", use_container_width=True, key="btn_create_digital_plan"):
-        with st.spinner("⚡ Đang kết nối AI thiết kế Giáo án Năng lực số chuẩn bảng 4 cột (vui lòng đợi ~8-15 giây)..."):
+        with st.spinner(f"⚡ Đang kết nối AI thiết kế Giáo án Năng lực số định dạng {dg_fmt_sel} (vui lòng đợi ~8-15 giây)..."):
+            if "4 cột" in dg_fmt_sel:
+                dg_tbl_rule = """
+                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 4 CỘT:
+                | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
+                | --- | --- | --- | --- |
+                Mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng bên trong từng ô.
+                """
+            elif "3 cột" in dg_fmt_sel:
+                dg_tbl_rule = """
+                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 3 CỘT:
+                | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+                | --- | --- | --- |
+                Mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng bên trong từng ô.
+                """
+            elif "2 cột" in dg_fmt_sel:
+                dg_tbl_rule = """
+                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: BẮT BUỘC trình bày dưới dạng BẢNG MARKDOWN 2 CỘT:
+                | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ |
+                | --- | --- |
+                Ghi rõ tên giai đoạn và thời gian ở đầu ô cột 1; mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng trong ô.
+                """
+            else:
+                dg_tbl_rule = """
+                Phần III. TIẾN TRÌNH HOẠT ĐỘNG: Trình bày văn bản 1 CỘT (không kẻ bảng), chia rõ Hoạt động 1, Hoạt động 2, Hoạt động 3 kèm lời thoại Cô - Trẻ.
+                """
+
             prompt_digital = f"""
             Đóng vai là Chuyên gia Giáo dục Mầm non xuất sắc, hãy biên soạn một GIÁO ÁN MẦM NON TÍCH HỢP NĂNG LỰC SỐ & AI CHUẨN BỘ GD&ĐT VIỆT NAM (Dài ít nhất 1800 - 2200 từ):
             - Trường: {dg_school} | Giáo viên: {dg_teacher} | Lớp: {dg_class} ({dg_age}) | Số trẻ: {dg_num_kids}
@@ -1812,11 +2103,8 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
             - Ghi chú riêng: {dg_extra_notes}
 
             YÊU CẦU BẮT BUỘC:
-            1. Phần III. TIẾN TRÌNH HOẠT ĐỘNG: Trình bày dưới dạng BẢNG MARKDOWN 4 CỘT:
-               | Thời gian | Hoạt động của cô (Lời thoại, câu hỏi & hành động) | Dự kiến hoạt động & Phản hồi của trẻ | Quan sát, Hỗ trợ & Phân hóa |
-               | --- | --- | --- | --- |
-               Mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng bên trong từng ô.
-            2. Ghi chi tiết lời cô dẫn dắt tương tác thiết bị số và câu trả lời của trẻ.
+            {dg_tbl_rule}
+            Ghi chi tiết lời cô dẫn dắt tương tác thiết bị số và câu trả lời của trẻ.
 
             Trình bày chuẩn 4 phần:
             I. MỤC TIÊU HOẠT ĐỘNG
@@ -1831,9 +2119,9 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
             """
             res_digital, err = generate_fast_ai_content(api_key, prompt_digital, fallback_type="digital", fallback_data=digital_info_dict)
             if err:
-                st.warning(f"⚠️ **Thông báo:** {err}\n\n👉 Đang sử dụng kịch bản mầm non tích hợp số chuẩn chỉnh bên dưới.")
+                st.warning(f"⚠️ **Thông báo:** {err}\n\n👉 Đang sử dụng kịch bản mầm non tích hợp số ({dg_fmt_sel}) bên dưới.")
             else:
-                st.success("🎉 Đã hoàn thành Giáo án Tích hợp Năng lực số chi tiết!")
+                st.success(f"🎉 Đã hoàn thành Giáo án Tích hợp Năng lực số định dạng **{dg_fmt_sel}**!")
 
             st.session_state["saved_digital_plan"] = res_digital
             st.session_state["saved_digital_info"] = digital_info_dict
@@ -1848,13 +2136,13 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
         with db_col1:
             d_docx = export_docx_from_text(st.session_state["saved_digital_plan"], d_info, font_size_pt=d_font_size)
             with open(d_docx, "rb") as f_d:
-                st.download_button(label="📥 Tải File Word Chuẩn Bảng (.docx)", data=f_d, file_name=d_docx, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_digital_btn")
+                st.download_button(label="📥 Tải File Word (.docx)", data=f_d, file_name=d_docx, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_digital_btn")
         with db_col2:
             render_copy_and_print_buttons(st.session_state["saved_digital_plan"], f"Giáo Án Năng Lực Số: {d_info['topic']}", d_font_size, "tab_digital")
 
         di_c1, di_c2 = st.columns(2)
         with di_c1: st.success("✅ **Điểm sư phạm & Năng lực số: 100/100**")
-        with di_c2: st.info(f"💻 **Tiếp cận:** {d_info['approach']} | {d_info['age']}")
+        with di_c2: st.info(f"💻 **Tiếp cận:** {d_info['approach']} | {d_info.get('display_format', 'Bảng 4 cột chuẩn')}")
 
         d_font_size = st.slider("🔤 Kích thước chữ hiển thị & In (pt):", min_value=12, max_value=24, value=d_font_size, step=1, key="d_font_size_slider")
 
@@ -1942,7 +2230,7 @@ elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
             with me_c2: me2 = st.checkbox("Ứng dụng công nghệ AI", value=True, key="m_ext_2")
             with me_c3: me3 = st.checkbox("Giáo dục SEL / Kỹ năng sống", value=True, key="m_ext_3")
             with me_c4: me4 = st.checkbox("Bảo vệ môi trường", value=True, key="m_ext_4")
-            with me_c5: me5 = st.checkbox("Ngày lễ / Hội thi trong tháng", key="m_ext_5")
+            with me5: me5 = st.checkbox("Ngày lễ / Hội thi trong tháng", key="m_ext_5")
 
             m_extras = [lbl for flg, lbl in [
                 (me1, "STEAM & Trải nghiệm"), (me2, "Ứng dụng công nghệ AI"),
