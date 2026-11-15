@@ -283,8 +283,10 @@ def clean_markdown_text(raw_text: str) -> str:
         if not stripped:
             cleaned_lines.append("")
             continue
-        if stripped.startswith('|') and stripped.endswith('|'):
+        if stripped.startswith('|') and stripped.count('|') >= 2:
             l_tab = stripped.replace('**', '').replace('###', '')
+            if not l_tab.endswith('|'):
+                l_tab = l_tab + ' |'
             cleaned_lines.append(l_tab)
             continue
         if re.match(r'^[-*_]{3,}$', stripped): continue
@@ -325,9 +327,9 @@ LABEL_BOLD_PREFIXES = (
     '- Góc Âm nhạc:', '- Góc Khám phá', '- Góc Thiên nhiên', '- Tuần 1:', '- Tuần 2:', '- Tuần 3:',
     '- Tuần 4:', '- Tuần 5:', 'Lớp:', 'Chủ đề:', 'Chủ đề lớn:', 'Chủ đề nhánh:', 'Lĩnh vực phát triển:',
     'Thể loại tiết:', 'Tên hoạt động:', 'Độ tuổi:', 'Thời lượng:', 'Thời gian:', 'Hình thức tổ chức:',
-    'Mức độ tích hợp:', 'Người soạn:', 'Thời gian thực hiện:', 'Loại hoạt động:', 'Hướng tiếp cận:',
-    '- Thời lượng:', '- Hình ảnh:', '- Lời thoại:', '- Âm thanh:', '- Prompt tiếng Anh:', '- Câu hỏi:',
-    '- Đáp án đúng:', '- Hiệu ứng:', '- Tư duy:', '- Giao tiếp:', '- Hợp tác:', '- Giải quyết vấn đề:'
+    'Định dạng trình bày:', 'Mức độ tích hợp:', 'Người soạn:', 'Thời gian thực hiện:', 'Loại hoạt động:',
+    'Hướng tiếp cận:', '- Thời lượng:', '- Hình ảnh:', '- Lời thoại:', '- Âm thanh:', '- Prompt tiếng Anh:',
+    '- Câu hỏi:', '- Đáp án đúng:', '- Hiệu ứng:', '- Tư duy:', '- Giao tiếp:', '- Hợp tác:', '- Giải quyết vấn đề:'
 )
 
 def is_roman_section(line_s: str) -> bool:
@@ -430,7 +432,7 @@ def format_text_to_standard_html(text_content: str, font_size_pt: int = 14) -> s
 
     for raw_line in text_content.split('\n'):
         line_s = raw_line.strip()
-        if line_s.startswith('|') and line_s.endswith('|') and line_s.count('|') >= 2:
+        if line_s.startswith('|') and line_s.count('|') >= 2:
             table_buffer.append(line_s)
             continue
         else:
@@ -571,7 +573,7 @@ def export_docx_from_text(text_content: str, info: dict, custom_template=None, f
 
     for raw_line in text_content.split('\n'):
         line_s = raw_line.strip()
-        if line_s.startswith('|') and line_s.endswith('|') and line_s.count('|') >= 2:
+        if line_s.startswith('|') and line_s.count('|') >= 2:
             table_buffer.append(line_s)
             continue
         else:
@@ -1818,7 +1820,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                         with open(pptx_file, "rb") as f_pptx:
                             st.download_button(
                                 label="📊 Tải Slide PowerPoint (.pptx)",
-                                data=f_pptx,
+                                data=f_pptx.read(),
                                 file_name=pptx_file,
                                 mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
                                 type="primary",
@@ -1832,7 +1834,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                 with open(adv_docx, "rb") as f_adv:
                     st.download_button(
                         label="📥 Tải Word (.docx)",
-                        data=f_adv,
+                        data=f_adv.read(),
                         file_name=adv_docx,
                         mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         use_container_width=True,
@@ -1847,7 +1849,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
                 with open(adv_docx, "rb") as f_adv:
                     st.download_button(
                         label="📥 Tải File Word (.docx)",
-                        data=f_adv,
+                        data=f_adv.read(),
                         file_name=adv_docx,
                         mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         type="primary",
@@ -1869,7 +1871,7 @@ elif app_mode == "📝 Soạn Giáo Án Chuẩn":
         with btn_col1:
             docx_file = export_docx_from_text(st.session_state["generated_plan_text"], info, custom_template=None, font_size_pt=current_font_size)
             with open(docx_file, "rb") as file:
-                st.download_button(label="📥 Tải File Word (.docx)", data=file, file_name=docx_file, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_main_plan_btn")
+                st.download_button(label="📥 Tải File Word (.docx)", data=file.read(), file_name=docx_file, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_main_plan_btn")
         with btn_col2:
             render_copy_and_print_buttons(st.session_state["generated_plan_text"], f"Giáo Án: {info['topic']}", current_font_size, "tab1_main")
 
@@ -2136,7 +2138,7 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
         with db_col1:
             d_docx = export_docx_from_text(st.session_state["saved_digital_plan"], d_info, font_size_pt=d_font_size)
             with open(d_docx, "rb") as f_d:
-                st.download_button(label="📥 Tải File Word (.docx)", data=f_d, file_name=d_docx, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_digital_btn")
+                st.download_button(label="📥 Tải File Word (.docx)", data=f_d.read(), file_name=d_docx, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary", use_container_width=True, key="dl_digital_btn")
         with db_col2:
             render_copy_and_print_buttons(st.session_state["saved_digital_plan"], f"Giáo Án Năng Lực Số: {d_info['topic']}", d_font_size, "tab_digital")
 
@@ -2157,7 +2159,7 @@ elif app_mode == "💻 Tích Hợp Năng Lực Số":
                 st.rerun()
 
 # =========================================================================
-# TAB 3: KẾ HOẠCH & SỔ CHỦ ĐỀ
+# TAB 3: KẾ HOẠCH & SỔ CHỦ ĐỀ (ĐÃ SỬA LỖI BIẾN CỘT ME_C5 & TỐI ƯU BẢNG TUẦN)
 # =========================================================================
 elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
     sub_tab_month, sub_tab_week = st.tabs(["📅 Kế Hoạch Tháng & Sổ Chủ Đề", "📋 Kế Hoạch Giáo Dục Tuần"])
@@ -2230,7 +2232,7 @@ elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
             with me_c2: me2 = st.checkbox("Ứng dụng công nghệ AI", value=True, key="m_ext_2")
             with me_c3: me3 = st.checkbox("Giáo dục SEL / Kỹ năng sống", value=True, key="m_ext_3")
             with me_c4: me4 = st.checkbox("Bảo vệ môi trường", value=True, key="m_ext_4")
-            with me5: me5 = st.checkbox("Ngày lễ / Hội thi trong tháng", key="m_ext_5")
+            with me_c5: me5 = st.checkbox("Ngày lễ / Hội thi trong tháng", key="m_ext_5")
 
             m_extras = [lbl for flg, lbl in [
                 (me1, "STEAM & Trải nghiệm"), (me2, "Ứng dụng công nghệ AI"),
@@ -2300,7 +2302,7 @@ elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
                 with open(m_docx, "rb") as fm_f:
                     st.download_button(
                         label="📥 Tải Kế Hoạch Tháng Word (.docx)",
-                        data=fm_f,
+                        data=fm_f.read(),
                         file_name=m_docx,
                         mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         type="primary",
@@ -2422,7 +2424,7 @@ elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
                       3. Hoạt động ngoài trời (ghi rõ: Quan sát có mục đích, Trò chơi vận động, Chơi tự do)
                       4. Hoạt động chơi ở các góc
                       5. Hoạt động chiều & Nêu gương trả trẻ
-                    - Mỗi hàng bảng nằm trên 1 dòng duy nhất, dùng thẻ <br> để xuống dòng bên trong ô.
+                    - Mỗi hàng bảng nằm trên 1 dòng duy nhất (bắt đầu bằng | và kết thúc bằng |), dùng thẻ <br> để xuống dòng bên trong ô.
                     """
                 else:
                     w_layout_rule = """
@@ -2478,7 +2480,7 @@ elif app_mode == "🗓️ Kế Hoạch & Sổ Chủ Đề":
                 with open(w_docx, "rb") as fw_f:
                     st.download_button(
                         label="📥 Tải Kế Hoạch Tuần Word (.docx)",
-                        data=fw_f,
+                        data=fw_f.read(),
                         file_name=w_docx,
                         mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         type="primary",
@@ -2559,7 +2561,7 @@ elif app_mode == "📚 Kho Lịch Sử Giáo Án":
                     with open(docx_path, "rb") as f_down:
                         st.download_button(
                             label="📥 Tải File Word (.docx)",
-                            data=f_down,
+                            data=f_down.read(),
                             file_name=docx_path,
                             mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                             type="primary",
